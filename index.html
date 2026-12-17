@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>THE GLOBAL DISPATCH — 글로벌 디스패치</title>
-<meta name="description" content="매일 아침 레딧·폴리마켓·글로벌 화제를 한 호의 신문으로 묶어 보관하는 아카이브.">
+<meta name="description" content="매일 아침 레딧·폴리마켓·글로벌 화제를 쉽게 풀어 주는 다섯 꼭지와 영·독·한 데일리 단어.">
 <meta name="theme-color" content="#FAF7F0">
 <meta property="og:title" content="THE GLOBAL DISPATCH — 글로벌 디스패치">
-<meta property="og:description" content="매일 아침 레딧·폴리마켓·글로벌 화제를 한 호의 신문으로 묶어 보관하는 아카이브.">
+<meta property="og:description" content="매일 아침 레딧·폴리마켓·글로벌 화제를 쉽게 풀어 주는 다섯 꼭지와 영·독·한 데일리 단어.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -21,6 +21,7 @@
     --rule:#1B1815;
     --rule-soft:#C6BBA8;
     --accent:#8A1C1C;
+    --pad-x:clamp(14px,2.6vw,40px);
     --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box}
@@ -45,7 +46,7 @@
   .wrap{max-width:1240px;margin:0 auto;padding:clamp(10px,2vw,28px) clamp(10px,3vw,34px) clamp(40px,6vw,80px)}
   .sheet{
     position:relative;
-    padding:clamp(16px,2.3vw,32px) clamp(14px,2.6vw,40px) clamp(28px,4vw,52px);
+    padding:clamp(16px,2.3vw,32px) var(--pad-x) clamp(28px,4vw,52px);
   }
   .sheet::before,.sheet::after{content:"";position:absolute;pointer-events:none}
   .sheet::before{inset:0;border:2px solid var(--rule)}
@@ -126,11 +127,19 @@
     font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
     color:var(--accent);
   }
+  .kicker .knum{
+    flex:0 0 auto;
+    display:inline-block;
+    min-width:20px;padding:1px 5px;
+    border:1px solid rgba(138,28,28,.45);
+    font-size:9.5px;font-weight:800;letter-spacing:.08em;text-align:center;
+    color:var(--accent);
+  }
   .kicker::after{content:"";flex:1 1 auto;height:1px;background:linear-gradient(90deg,rgba(138,28,28,.4),rgba(138,28,28,0))}
   .fig{margin:0 0 clamp(16px,2vw,24px)}
   .fig img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
   .fig figcaption{margin-top:8px;font-size:11px;font-weight:400;line-height:1.55;color:var(--muted);letter-spacing:-0.005em}
-  .body p{margin:0 0 1em;word-break:keep-all;color:#1A1613;font-weight:400}
+  .body p{margin:0 0 .95em;word-break:keep-all;color:#1A1613;font-weight:400}
   .body p:last-child{margin-bottom:0}
 
   /* ---------- lead ---------- */
@@ -139,7 +148,7 @@
     margin:0 0 clamp(14px,1.8vw,20px);
     font-weight:800;
     font-size:clamp(23px,3.4vw,40px);
-    line-height:1.22;
+    line-height:1.24;
     letter-spacing:-0.038em;
     word-break:keep-all;
     text-wrap:balance;
@@ -148,35 +157,124 @@
   .lead-body{
     max-width:71ch;margin:0 auto;
     font-size:clamp(15.5px,1.5vw,17px);
-    line-height:1.75;letter-spacing:-0.014em;
+    line-height:1.8;letter-spacing:-0.014em;
   }
   .lead-body p:first-child{
     font-size:clamp(16.5px,1.65vw,18.5px);
-    line-height:1.72;font-weight:500;letter-spacing:-0.018em;color:#0F0C0A;
+    line-height:1.76;font-weight:500;letter-spacing:-0.018em;color:#0F0C0A;
   }
   .endmark{margin:clamp(18px,2.2vw,26px) 0 0;text-align:center;color:var(--rule-soft);font-size:11px;letter-spacing:.5em}
 
-  /* ---------- columns ---------- */
-  .columns{
-    display:grid;grid-template-columns:1fr 1fr;gap:0;
-    margin-top:clamp(24px,3.2vw,40px);
+  /* ---------- stories (1 lead + 2~4 in two columns) ---------- */
+  .stories{
+    display:grid;grid-template-columns:1fr 1fr;
+    margin-top:clamp(24px,3.2vw,42px);
     padding-top:clamp(20px,2.8vw,32px);
     border-top:3px double var(--rule);
   }
-  .story{padding-right:clamp(14px,2.2vw,34px)}
-  .story + .story{border-left:1px solid var(--rule-soft);padding-right:0;padding-left:clamp(14px,2.2vw,34px)}
+  .story{padding-right:clamp(16px,2.2vw,34px);min-width:0}
+  .story.vr{border-left:1px solid var(--rule-soft);padding-left:clamp(16px,2.2vw,34px);padding-right:0}
+  .story.pb{border-bottom:1px solid var(--rule-soft);padding-bottom:clamp(22px,3vw,34px);margin-bottom:clamp(22px,3vw,34px)}
   .story-title{
     margin:0 0 clamp(12px,1.5vw,16px);
     font-weight:700;
     font-size:clamp(19px,2vw,25px);
-    line-height:1.3;
+    line-height:1.32;
     letter-spacing:-0.032em;
     word-break:keep-all;
     text-wrap:balance;
     color:#0C0A09;
   }
-  .story .body{font-size:clamp(14.5px,1.35vw,15.5px);line-height:1.72;letter-spacing:-0.012em}
+  .story .body{font-size:clamp(14.5px,1.35vw,15.5px);line-height:1.76;letter-spacing:-0.012em}
   .story .fig img{border-color:var(--rule-soft)}
+  .story .kicker{margin-bottom:8px}
+
+  /* last card when the count is odd: full width, picture beside text */
+  .story.wide{
+    grid-column:1 / -1;
+    padding-right:0;padding-left:0;border-left:0;
+    display:grid;
+    grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);
+    column-gap:clamp(18px,2.6vw,38px);
+    align-items:start;
+  }
+  .story.wide .wide-fig{grid-column:1;margin:0;align-self:start}
+  .story.wide .wide-text{grid-column:2;grid-row:1;min-width:0}
+  .story.wide .wide-fig img{width:100%}
+  .story.wide .wide-fig figcaption{margin-top:7px}
+
+  /* text-only editorial card (a story without a picture) */
+  .story--text{
+    background:
+      linear-gradient(180deg, rgba(243,237,225,.85), rgba(243,237,225,.55));
+    border:1px solid var(--rule-soft);
+    padding:clamp(16px,2vw,24px) clamp(16px,2vw,24px) clamp(14px,1.8vw,20px);
+  }
+  .stories .story--text:not(:first-child){margin-left:clamp(14px,2vw,22px)}
+  .story--text.vr{border-left:1px solid var(--rule-soft);padding-left:clamp(16px,2vw,24px)}
+  .story--text .quote{
+    display:block;margin:0 0 -6px;
+    font-size:34px;line-height:.9;font-weight:800;color:rgba(138,28,28,.55);
+  }
+  .story--text .body p:first-child::first-letter{
+    font-weight:800;
+  }
+
+  /* ---------- daily vocab ---------- */
+  .vocab{
+    margin-top:clamp(30px,4vw,52px);
+    padding:clamp(16px,2.1vw,26px) clamp(14px,2vw,26px) clamp(18px,2.2vw,26px);
+    background:var(--paper-deep);
+    border:1px solid var(--rule);
+    box-shadow:inset 0 0 0 4px var(--paper), inset 0 0 0 5px rgba(27,24,21,.28);
+  }
+  .vocab-head{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;
+    padding-bottom:clamp(10px,1.4vw,14px);
+    border-bottom:2px solid var(--rule);
+  }
+  .vocab-kicker{
+    margin:0 0 5px;
+    font-size:9.5px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);
+  }
+  .vocab-title{
+    margin:0;
+    font-size:clamp(16px,1.7vw,20px);font-weight:800;letter-spacing:-0.032em;
+    word-break:keep-all;color:#0C0A09;
+  }
+  .vocab-note{margin:0;font-size:11.5px;line-height:1.6;color:var(--muted);letter-spacing:-0.005em;text-align:right}
+  .vocab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vcard{padding:clamp(12px,1.6vw,18px) clamp(12px,1.6vw,20px) 0 0;min-width:0}
+  .vcard + .vcard{border-left:1px solid var(--rule-soft);padding-left:clamp(12px,1.6vw,20px);padding-right:0}
+  .vcard-no{
+    margin:0 0 6px;font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--muted);
+  }
+  .vrow{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:baseline;gap:8px;margin:0 0 3px}
+  .vlang{
+    font-size:8.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);
+    padding-top:2px;
+  }
+  .vword{min-width:0;word-break:break-word}
+  .vword-en{font-size:clamp(18px,1.9vw,23px);font-weight:800;letter-spacing:-0.035em;line-height:1.2;color:#0C0A09}
+  .vword-de{font-size:clamp(15px,1.55vw,18px);font-weight:600;letter-spacing:-0.02em;line-height:1.25;color:var(--ink-soft)}
+  .vpron{
+    display:inline-block;margin-left:6px;
+    font-size:11px;font-weight:500;letter-spacing:0;color:var(--muted);
+  }
+  .vword-ko{
+    display:inline-block;
+    font-size:clamp(12.5px,1.2vw,14px);font-weight:700;letter-spacing:-0.015em;line-height:1.4;
+    color:var(--accent);
+  }
+  .vtip{
+    margin:10px 0 0;padding-top:9px;
+    border-top:1px dotted var(--rule-soft);
+    font-size:11.5px;line-height:1.65;letter-spacing:-0.005em;color:var(--ink-soft);word-break:keep-all;
+  }
+  .vocab-foot{
+    margin:clamp(12px,1.6vw,16px) 0 0;
+    font-size:10.5px;letter-spacing:.02em;color:var(--muted);
+  }
 
   /* ---------- footer ---------- */
   .foot{margin-top:clamp(28px,3.6vw,46px);padding-top:16px;border-top:1px solid var(--rule)}
@@ -199,6 +297,14 @@
   .loading strong{display:block;font-weight:800;font-size:14px;letter-spacing:-0.02em;color:var(--ink);margin-bottom:8px}
 
   /* ---------- narrow ---------- */
+  @media (max-width:860px){
+    .story.wide{grid-template-columns:1fr;row-gap:0}
+    .story.wide .wide-fig{grid-column:1;grid-row:auto;margin-bottom:clamp(12px,1.6vw,16px)}
+    .story.wide .wide-text{grid-column:1;grid-row:auto}
+    .vocab-grid{grid-template-columns:1fr}
+    .vcard{padding:clamp(12px,2.6vw,16px) 0}
+    .vcard + .vcard{border-left:0;border-top:1px solid var(--rule-soft);padding-left:0}
+  }
   @media (max-width:720px){
     .mast-meta{font-size:10px;letter-spacing:.1em;justify-content:center;text-align:center;gap:4px 14px}
     .mast-meta .mid{order:3;flex-basis:100%}
@@ -206,16 +312,20 @@
     .select-wrap{order:-1;flex-basis:100%;margin:0 0 2px;justify-content:space-between}
     select{flex:1 1 auto}
     .nav-btn{flex:1 1 auto;text-align:center}
-    .columns{grid-template-columns:1fr}
-    .story{padding-right:0;padding-bottom:clamp(20px,4vw,28px)}
-    .story + .story{border-left:0;border-top:1px solid var(--rule-soft);padding-left:0;padding-top:clamp(20px,4vw,28px)}
-    .lead-body{font-size:16px;line-height:1.76}
+    .stories{grid-template-columns:1fr}
+    .story{padding-right:0!important;padding-left:0!important;border-left:0!important}
+    .story + .story{border-top:1px solid var(--rule-soft);padding-top:clamp(20px,4vw,28px);margin-top:clamp(20px,4vw,28px)}
+    .story.pb{border-bottom:0;padding-bottom:0;margin-bottom:0}
+    .stories .story--text:not(:first-child){margin-left:0}
+    .story--text{padding:clamp(16px,4vw,22px)}
+    .lead-body{font-size:16px;line-height:1.82}
+    .vocab-note{text-align:left}
   }
   @media (max-width:430px){
     .wordmark{font-size:clamp(24px,7.6vw,34px);letter-spacing:-0.045em}
     .eyebrow{letter-spacing:.22em;font-size:9.5px}
     .sheet{padding-left:clamp(12px,3.4vw,18px);padding-right:clamp(12px,3.4vw,18px)}
-    .lead-title{font-size:22px;line-height:1.3;letter-spacing:-0.035em}
+    .lead-title{font-size:22px;line-height:1.32;letter-spacing:-0.035em}
   }
   @media print{
     body{background:#fff}
@@ -271,6 +381,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return ESC[c]; }); }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
   var INDEX = { issues: [] };
   var currentId = null;
@@ -280,7 +391,7 @@
     return -1;
   }
 
-  function figureHTML(art, cls) {
+  function figureHTML(art, cls, wrapCls) {
     if (!art.image) return "";
     return '<figure class="fig ' + (cls || "") + '">' +
       '<img src="' + esc(art.image) + '" alt="' + esc(art.alt || "") + '" loading="lazy" decoding="async">' +
@@ -294,12 +405,86 @@
     }).join("") + "</div>";
   }
 
+  function kickerHTML(text, no) {
+    return '<p class="kicker">' +
+      (no ? '<span class="knum">' + esc(no) + "</span>" : "") +
+      (text ? "<span>" + esc(text) + "</span>" : "") +
+      "</p>";
+  }
+
+  // 리드 1 + 서브 2~4. 서브가 홀수면 마지막 한 꼭지는 폭 전체(그림 + 글)로 눕힌다.
+  function storiesHTML(list) {
+    if (!list || !list.length) return "";
+    var n = list.length;
+    var odd = (n % 2 === 1);
+    var rows = Math.ceil(n / 2);
+    var html = '<div class="stories">';
+    list.forEach(function (s, i) {
+      var isWide = odd && i === n - 1;
+      var row = Math.floor(i / 2);
+      var hasBottom = row < rows - 1;
+      var cls = ["story"];
+      if (isWide) cls.push("wide");
+      if (!isWide && i % 2 === 1) cls.push("vr");
+      if (hasBottom) cls.push("pb");
+      if (!s.image) cls.push("story--text");
+
+      html += '<section class="' + cls.join(" ") + '">';
+
+      if (isWide) {
+        html += '<div class="wide-fig">' + (figureHTML(s, "") ||
+          '<p class="quote" aria-hidden="true">“</p>') + "</div>";
+        html += '<div class="wide-text">';
+        html += kickerHTML(s.kicker, pad2(i + 2));
+        html += '<h3 class="story-title">' + esc(s.title) + "</h3>";
+        html += bodyHTML(s);
+        html += "</div>";
+      } else {
+        if (!s.image) html += '<p class="quote" aria-hidden="true">“</p>';
+        html += kickerHTML(s.kicker, pad2(i + 2));
+        html += '<h3 class="story-title">' + esc(s.title) + "</h3>";
+        html += figureHTML(s);
+        html += bodyHTML(s);
+      }
+
+      html += "</section>";
+    });
+    html += "</div>";
+    return html;
+  }
+
+  function vocabHTML(v) {
+    if (!v || !v.words || !v.words.length) return "";
+    var html = '<section class="vocab" aria-labelledby="vocab-title">';
+    html += '<div class="vocab-head"><div>';
+    html += '<p class="vocab-kicker">' + esc(v.kicker || "Daily Vocab") + "</p>";
+    html += '<h2 class="vocab-title" id="vocab-title">' + esc(v.title || "오늘의 영·독·한 캐주얼 단어") + "</h2>";
+    html += "</div>";
+    if (v.note) html += '<p class="vocab-note">' + esc(v.note) + "</p>";
+    html += "</div>";
+    html += '<div class="vocab-grid">';
+    v.words.forEach(function (w, i) {
+      html += '<article class="vcard">';
+      html += '<p class="vcard-no">' + pad2(i + 1) + " / " + pad2(v.words.length) + "</p>";
+      html += '<p class="vrow"><span class="vlang">EN</span><span class="vword vword-en">' + esc(w.en) + "</span></p>";
+      html += '<p class="vrow"><span class="vlang">DE</span><span class="vword vword-de">' + esc(w.de) +
+        (w.dePron ? '<span class="vpron">' + esc(w.dePron) + "</span>" : "") + "</span></p>";
+      html += '<p class="vrow"><span class="vlang">KO</span><span class="vword vword-ko">' + esc(w.ko) + "</span></p>";
+      if (w.tip) html += '<p class="vtip">' + esc(w.tip) + "</p>";
+      html += "</article>";
+    });
+    html += "</div>";
+    if (v.foot) html += '<p class="vocab-foot">' + esc(v.foot) + "</p>";
+    html += "</section>";
+    return html;
+  }
+
   function renderIssue(issue) {
     var lead = issue.lead || {};
     var html = "";
 
     html += '<article class="lead">';
-    html += '<p class="kicker">' + esc(lead.kicker || "리드") + "</p>";
+    html += kickerHTML(lead.kicker || "리드", lead.no || "01");
     html += '<h2 class="lead-title">' + esc(lead.title) + "</h2>";
     html += figureHTML(lead, "lead-fig");
     html += '<div class="lead-body">' + (lead.body || []).map(function (p) {
@@ -308,18 +493,8 @@
     html += '<p class="endmark" aria-hidden="true">◆ ◆ ◆</p>';
     html += "</article>";
 
-    if ((issue.stories || []).length) {
-      html += '<div class="columns">';
-      issue.stories.forEach(function (s) {
-        html += '<section class="story">';
-        html += '<p class="kicker">' + esc(s.kicker || "") + "</p>";
-        html += '<h3 class="story-title">' + esc(s.title) + "</h3>";
-        html += figureHTML(s);
-        html += bodyHTML(s);
-        html += "</section>";
-      });
-      html += "</div>";
-    }
+    html += storiesHTML(issue.stories || []);
+    html += vocabHTML(issue.vocab);
 
     $("paper").innerHTML = html;
 
