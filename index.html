@@ -159,6 +159,13 @@
     font-size:clamp(15.5px,1.5vw,17px);
     line-height:1.8;letter-spacing:-0.014em;
   }
+  @media (min-width:861px){
+    .lead-body{
+      max-width:none;margin:0;
+      column-count:2;column-gap:clamp(26px,3.4vw,48px);
+      column-rule:1px solid var(--rule-soft);
+    }
+  }
   .lead-body p:first-child{
     font-size:clamp(16.5px,1.65vw,18.5px);
     line-height:1.76;font-weight:500;letter-spacing:-0.018em;color:#0F0C0A;
