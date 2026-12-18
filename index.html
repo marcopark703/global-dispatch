@@ -139,7 +139,7 @@
   .fig{margin:0 0 clamp(16px,2vw,24px)}
   .fig img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
   .fig figcaption{margin-top:8px;font-size:11px;font-weight:400;line-height:1.55;color:var(--muted);letter-spacing:-0.005em}
-  .body p{margin:0 0 .95em;word-break:keep-all;color:#1A1613;font-weight:400}
+  .body p{margin:0 0 .95em;word-break:keep-all;overflow-wrap:break-word;color:#1A1613;font-weight:400}
   .body p:last-child{margin-bottom:0}
 
   /* ---------- lead ---------- */
@@ -159,7 +159,7 @@
     font-size:clamp(15.5px,1.5vw,17px);
     line-height:1.8;letter-spacing:-0.014em;
   }
-  @media (min-width:861px){
+  @media (min-width:1001px){
     .lead-body{
       max-width:none;margin:0;
       column-count:2;column-gap:clamp(26px,3.4vw,48px);
@@ -304,15 +304,13 @@
   .loading strong{display:block;font-weight:800;font-size:14px;letter-spacing:-0.02em;color:var(--ink);margin-bottom:8px}
 
   /* ---------- narrow ---------- */
-  @media (max-width:860px){
+  @media (max-width:900px){
     .story.wide{grid-template-columns:1fr;row-gap:0}
     .story.wide .wide-fig{grid-column:1;grid-row:auto;margin-bottom:clamp(12px,1.6vw,16px)}
     .story.wide .wide-text{grid-column:1;grid-row:auto}
     .vocab-grid{grid-template-columns:1fr}
     .vcard{padding:clamp(12px,2.6vw,16px) 0}
     .vcard + .vcard{border-left:0;border-top:1px solid var(--rule-soft);padding-left:0}
-  }
-  @media (max-width:720px){
     .mast-meta{font-size:10px;letter-spacing:.1em;justify-content:center;text-align:center;gap:4px 14px}
     .mast-meta .mid{order:3;flex-basis:100%}
     .issuebar{gap:8px;padding:9px 0}

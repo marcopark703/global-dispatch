@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>width check</title>
+<style>
+  html,body{margin:0;padding:0;background:#444}
+  .grid{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+  .cell{background:#666;padding:4px}
+  .lab{font:11px/1.6 monospace;color:#fff;padding:2px 4px}
+  iframe{display:block;border:0;background:#FAF7F0;height:900px}
+</style>
+</head>
+<body>
+<div class="grid" id="g"></div>
+<script>
+  var widths = [320, 375, 414, 700, 768, 834, 900, 1024, 1200];
+  var g = document.getElementById("g");
+  widths.forEach(function (w) {
+    var c = document.createElement("div");
+    c.className = "cell";
+    c.innerHTML = '<div class="lab">' + w + 'px</div><iframe data-w="' + w + '" src="./index.html" style="width:' + w + 'px" title="' + w + '"></iframe>';
+    g.appendChild(c);
+  });
+</script>
+</body>
+</html>
