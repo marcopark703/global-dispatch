@@ -9,7 +9,11 @@
       "dateEn": "DEC 18, 2026",
       "label": "제1호 · 2026년 12월 18일 (금)",
       "lead": "의회가 대통령 거부권을 415 대 5로 뒤집었어요",
-      "vocab": ["Bro · Bruder", "Chill · Chillen", "Awesome · Geil"]
+      "vocab": [
+        "Veto · Veto",
+        "Refund · Rückerstattung",
+        "Bro · Bruder"
+      ]
     }
   ]
 }
