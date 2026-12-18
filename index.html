@@ -361,6 +361,123 @@
   .loading{padding:60px 0;text-align:center;color:#3F3A35;font-size:14px;letter-spacing:.02em}
   .loading strong{display:block;font-weight:800;font-size:14px;letter-spacing:-0.02em;color:var(--ink);margin-bottom:8px}
 
+  /* ---------- SUNDAY SOUL · 주말 별책부록 레트로 주간지 (body.edition-soul) ---------- */
+  body.edition-soul{
+    --paper:#F6EDD8;
+    --paper-deep:#F2E4BF;
+    --ink:#14110F;
+    --ink-soft:#33291F;
+    --muted:#4A3D30;
+    --rule:#14110F;
+    --rule-soft:#B39A6B;
+    --accent:#C81E1E;
+    --soul-red:#D8231A;
+    --soul-yellow:#FFD928;
+    --soul-teal:#0B7373;
+    background:
+      radial-gradient(1100px 520px at 50% -8%, #FFF8E1 0%, rgba(255,248,225,0) 62%),
+      repeating-linear-gradient(0deg, rgba(20,17,15,.028) 0 1px, transparent 1px 3px),
+      var(--paper);
+    background-color:var(--paper);
+  }
+  @media (prefers-color-scheme: dark){
+    body.edition-soul{background-color:var(--paper);color:var(--ink)}
+  }
+  body.edition-soul .sheet::before{border:3px solid #14110F}
+  body.edition-soul .sheet::after{border:1px solid rgba(20,17,15,.5)}
+  body.edition-soul ::selection{background:rgba(255,217,40,.7);color:#14110F}
+  body.edition-soul .eyebrow{color:#14110F;font-weight:800;letter-spacing:.2em}
+  body.edition-soul .wordmark{letter-spacing:-.03em;line-height:.92}
+  body.edition-soul .wordmark .w1{color:var(--soul-red);font-weight:900;letter-spacing:-.03em;text-shadow:3px 3px 0 #14110F}
+  body.edition-soul .wordmark .w2{color:var(--soul-teal);font-weight:900;font-style:italic;letter-spacing:-.03em;text-shadow:3px 3px 0 var(--soul-yellow)}
+  body.edition-soul .mast-sub{display:inline-block;margin-top:12px;padding:3px 12px;background:var(--soul-yellow);color:#14110F;border:2px solid #14110F;font-weight:800;letter-spacing:-.01em}
+  body.edition-soul .mast-meta{border-top:3px solid #14110F;border-bottom:3px solid #14110F;background:#14110F;color:#FFF8E1;padding:8px 10px}
+  body.edition-soul .mast-meta .mid{color:var(--soul-yellow);font-weight:700}
+  body.edition-soul .issuebar{border-bottom:2px solid #14110F;background:linear-gradient(var(--paper) 84%, rgba(246,237,216,.9))}
+  body.edition-soul .nav-btn{border-color:#14110F}
+  body.edition-soul .nav-btn:hover:not(:disabled){background:var(--soul-red);border-color:#14110F;color:#FFF}
+  body.edition-soul select{border-color:#14110F}
+  body.edition-soul .kicker{gap:8px;color:#14110F}
+  body.edition-soul .kicker .knum{background:#14110F;color:var(--soul-yellow);border-color:#14110F;font-weight:900}
+  body.edition-soul .kicker > span:not(.knum){display:inline-block;background:#14110F;color:#FFF8E1;padding:3px 11px 2px;font-size:12.5px;font-weight:800;letter-spacing:.12em}
+  body.edition-soul .kicker::after{height:3px;background:linear-gradient(90deg,#14110F,rgba(20,17,15,0))}
+  body.edition-soul .lead{margin-top:clamp(16px,2.2vw,26px)}
+  body.edition-soul .lead-title{color:#14110F;font-size:clamp(24px,3.6vw,42px);line-height:1.3;letter-spacing:-.04em}
+  body.edition-soul .lead-title .hl{background:linear-gradient(transparent 10%, var(--soul-yellow) 10%, var(--soul-yellow) 92%, transparent 92%);color:#14110F;padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  body.edition-soul .lead-body p:first-child{color:#14110F;font-weight:600}
+  body.edition-soul .fig img,body.edition-soul .fig video{border:2px solid #14110F;background:#fff}
+  body.edition-soul .fig figcaption{border-left:4px solid var(--soul-red);padding-left:9px;color:#33291F;font-weight:600}
+  body.edition-soul .story .fig img{border-color:#14110F}
+  body.edition-soul .stories{border-top:4px double #14110F}
+  body.edition-soul .source-meta{border-top:2px dotted #14110F;color:#33291F}
+  body.edition-soul .source-meta .src-label{background:#14110F;color:var(--soul-yellow);padding:1px 7px;font-size:11.5px}
+  body.edition-soul .source-meta a{text-decoration-color:rgba(200,30,30,.6)}
+  body.edition-soul .endmark{color:var(--soul-red)}
+  body.edition-soul .chip{border-color:#14110F;color:#14110F}
+  body.edition-soul .chip:hover,body.edition-soul .chip[aria-current="true"]{background:var(--soul-red);border-color:#14110F;color:#FFF}
+  body.edition-soul .foot-brand{color:#33291F}
+  body.edition-soul .loading strong{color:#14110F}
+
+  /* SUNDAY SOUL 전용 블록: 띠지·표지·말 사전·숨은그림찾기 */
+  .soul-strip{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 12px;
+    margin:0 0 clamp(16px,2.2vw,24px);padding:9px 12px;
+    background:var(--soul-red);color:#FFF8E1;border:2px solid #14110F;
+    font-size:clamp(12.5px,1.3vw,14px);font-weight:800;line-height:1.5;letter-spacing:-.005em;text-align:center;
+  }
+  .soul-strip .soul-strip-tag{background:var(--soul-yellow);color:#14110F;padding:1px 9px;font-weight:900;letter-spacing:.06em;white-space:nowrap}
+  .soul-cover{width:min(100%,500px);margin:0 auto clamp(20px,2.8vw,32px)}
+  .soul-cover img{display:block;width:100%;height:auto;border:3px solid #14110F;box-shadow:5px 5px 0 var(--soul-red)}
+  .soul-cover figcaption{margin-top:12px;text-align:center;font-size:13px;font-weight:700;line-height:1.55;color:#33291F;letter-spacing:-.005em}
+
+  .slang{
+    margin-top:clamp(30px,4vw,52px);
+    padding:clamp(16px,2.1vw,26px);
+    background:#FFF4CF;
+    border:3px solid #14110F;
+    box-shadow:inset 0 0 0 4px #FFF4CF, inset 0 0 0 5px rgba(20,17,15,.4);
+  }
+  .slang-head,.puzzle-head{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;
+    padding-bottom:clamp(10px,1.4vw,14px);border-bottom:3px solid #14110F;
+  }
+  .slang-kicker,.puzzle-kicker{
+    display:inline-block;margin:0 0 8px;padding:3px 10px;
+    background:#14110F;color:var(--soul-yellow);
+    font-size:12.5px;font-weight:800;letter-spacing:.14em;
+  }
+  .slang-title,.puzzle-title{margin:0;font-size:clamp(18px,2vw,24px);font-weight:900;letter-spacing:-.035em;word-break:keep-all;color:#14110F}
+  .slang-note,.puzzle-note{margin:0;font-size:13px;line-height:1.6;color:#4A3D30;letter-spacing:-.005em;text-align:right}
+  .slang-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .scard{padding:clamp(12px,1.6vw,18px) clamp(12px,1.6vw,18px) 2px 0;min-width:0}
+  .scard + .scard{border-left:2px dotted #14110F;padding-left:clamp(12px,1.6vw,18px);padding-right:0}
+  .scard-no{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent)}
+  .scard-word{display:inline-block;margin:0 0 10px;padding:0 4px 0 0;font-size:clamp(24px,2.5vw,32px);font-weight:900;letter-spacing:-.04em;color:#14110F;background:linear-gradient(transparent 58%, var(--soul-yellow) 58%)}
+  .scard dl{margin:0}
+  .scard dt{display:inline-block;margin:0 6px 2px 0;padding:1px 7px;background:#14110F;color:#FFF8E1;font-size:12px;font-weight:800;vertical-align:2px}
+  .scard dd{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:#1A1613;word-break:keep-all;overflow-wrap:break-word}
+  .scard dd.sex{margin-top:-4px;padding:6px 9px;background:#FFF;border:1px dashed #14110F;font-weight:600;color:#14110F}
+  .slang-foot{margin:clamp(10px,1.4vw,14px) 0 0;padding-top:10px;border-top:2px dotted #14110F;font-size:12.5px;color:#4A3D30}
+
+  .puzzle{
+    margin-top:clamp(24px,3.4vw,44px);
+    padding:clamp(16px,2.1vw,26px);
+    background:#F1E2BC;
+    border:3px solid #14110F;
+    box-shadow:inset 0 0 0 4px #F1E2BC, inset 0 0 0 5px rgba(20,17,15,.4);
+  }
+  .puzzle-fig{margin:clamp(14px,2vw,22px) auto 0;max-width:760px}
+  .puzzle-fig img{display:block;width:100%;height:auto;border:2px solid #14110F;background:#fff}
+  .puzzle-fig figcaption{margin-top:9px;font-size:13.5px;font-weight:600;line-height:1.6;color:#33291F}
+  .puzzle-items{margin-top:16px;padding-top:12px;border-top:2px solid #14110F}
+  .puzzle-items-title{margin:0 0 8px;font-size:13px;font-weight:900;letter-spacing:.1em;color:var(--accent)}
+  .puzzle-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .puzzle-list li{display:flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;background:#FFF;border:2px solid #14110F;font-size:15px;font-weight:800;color:#14110F}
+  .puzzle-list .pnum{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#14110F;color:var(--soul-yellow);font-size:12px;font-weight:900}
+  .puzzle-answer{margin-top:12px}
+  .puzzle-answer summary{display:inline-block;cursor:pointer;padding:5px 12px;background:#14110F;color:var(--soul-yellow);font-size:13px;font-weight:800;letter-spacing:.04em}
+  .puzzle-answer ul{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.8;color:#1A1613}
+
   /* ---------- narrow ---------- */
   @media (max-width:900px){
     .story.wide{grid-template-columns:1fr;row-gap:0}
@@ -383,6 +500,10 @@
     .story--text{padding:clamp(16px,4vw,22px)}
     .lead-body{font-size:18.5px;line-height:1.75}
     .vocab-note{text-align:left}
+    .slang-grid{grid-template-columns:1fr}
+    .scard{padding:clamp(12px,2.6vw,16px) 0}
+    .scard + .scard{border-left:0;border-top:2px dotted #14110F;padding-left:0}
+    .slang-note,.puzzle-note{text-align:left}
   }
   @media (max-width:430px){
     .wordmark{font-size:clamp(24px,7.6vw,34px);letter-spacing:-0.045em}
@@ -448,6 +569,11 @@
 
   var INDEX = { issues: [] };
   var currentId = null;
+  var MAST = {
+    eyebrow: "Est. 2026 · 매일 아침 한 호",
+    wordmark: '<span class="w1">THE GLOBAL</span> <span class="w2">DISPATCH</span>',
+    theme: "#FAF7F0"
+  };
 
   function idxOf(id) {
     for (var i = 0; i < INDEX.issues.length; i++) if (INDEX.issues[i].id === id) return i;
@@ -568,6 +694,89 @@
       "</p>";
   }
 
+  // SUNDAY SOUL 전용: 제목 속 강조어에 노란 형광펜 표시를 입힌다.
+  function titleMarkHTML(title, mark) {
+    var t = esc(title || "");
+    if (!mark) return t;
+    var m = esc(mark);
+    var i = t.indexOf(m);
+    if (i < 0) return t;
+    return t.slice(0, i) + '<mark class="hl">' + m + "</mark>" + t.slice(i + m.length);
+  }
+
+  function soulStripHTML(strip) {
+    if (!strip) return "";
+    return '<div class="soul-strip">' +
+      (strip.tag ? '<span class="soul-strip-tag">' + esc(strip.tag) + "</span>" : "") +
+      (strip.text ? "<span>" + esc(strip.text) + "</span>" : "") + "</div>";
+  }
+
+  function soulCoverHTML(cover) {
+    if (!cover || !cover.image) return "";
+    return '<figure class="soul-cover"><img src="' + esc(cover.image) + '" alt="' + esc(cover.alt || "") +
+      '" decoding="async">' + (cover.caption ? "<figcaption>" + esc(cover.caption) + "</figcaption>" : "") + "</figure>";
+  }
+
+  function slangHTML(s) {
+    if (!s || !s.words || !s.words.length) return "";
+    var html = '<section class="slang" aria-labelledby="slang-title">';
+    html += '<div class="slang-head"><div>';
+    html += '<p class="slang-kicker">' + esc(s.kicker || "젊은이 말 사전") + "</p>";
+    html += '<h2 class="slang-title" id="slang-title">' + esc(s.title || "올드 세대를 위한 요즘 젊은이 말 사전") + "</h2>";
+    html += "</div>";
+    if (s.note) html += '<p class="slang-note">' + esc(s.note) + "</p>";
+    html += "</div>";
+    html += '<div class="slang-grid">';
+    s.words.forEach(function (w, i) {
+      html += '<article class="scard">';
+      html += '<p class="scard-no">' + pad2(i + 1) + " / " + pad2(s.words.length) + "</p>";
+      html += '<h3 class="scard-word">' + esc(w.word) + "</h3>";
+      html += "<dl>";
+      html += "<dt>뜻</dt><dd>" + esc(w.meaning) + "</dd>";
+      html += "<dt>유래·설명</dt><dd>" + esc(w.origin) + "</dd>";
+      html += "<dt>예문</dt><dd class=\"sex\">" + esc(w.example) + "</dd>";
+      html += "</dl>";
+      html += "</article>";
+    });
+    html += "</div>";
+    if (s.foot) html += '<p class="slang-foot">' + esc(s.foot) + "</p>";
+    html += "</section>";
+    return html;
+  }
+
+  function puzzleHTML(p) {
+    if (!p || !p.image) return "";
+    var html = '<section class="puzzle" aria-labelledby="puzzle-title">';
+    html += '<div class="puzzle-head"><div>';
+    html += '<p class="puzzle-kicker">' + esc(p.kicker || "숨은그림찾기") + "</p>";
+    html += '<h2 class="puzzle-title" id="puzzle-title">' + esc(p.title || "레트로 흑백 숨은그림찾기") + "</h2>";
+    html += "</div>";
+    if (p.note) html += '<p class="puzzle-note">' + esc(p.note) + "</p>";
+    html += "</div>";
+    html += '<figure class="fig puzzle-fig"><img src="' + esc(p.image) + '" alt="' + esc(p.alt || "") +
+      '" loading="lazy" decoding="async">' + (p.caption ? "<figcaption>" + esc(p.caption) + "</figcaption>" : "") + "</figure>";
+    if (p.items && p.items.length) {
+      html += '<div class="puzzle-items">';
+      html += '<p class="puzzle-items-title">찾을 물건</p>';
+      html += '<ol class="puzzle-list">';
+      p.items.forEach(function (it, i) {
+        var name = (it && typeof it === "object") ? (it.name || "") : it;
+        html += '<li><span class="pnum">' + (i + 1) + "</span>" + esc(name) + "</li>";
+      });
+      html += "</ol>";
+      if (p.answers && p.answers.length) {
+        html += '<details class="puzzle-answer"><summary>정답 보기</summary><ul>';
+        p.answers.forEach(function (a) {
+          html += "<li><strong>" + esc(a.item) + "</strong> — " + esc(a.where) + "</li>";
+        });
+        html += "</ul></details>";
+      }
+      html += "</div>";
+    }
+    html += "</section>";
+    return html;
+  }
+
   // 리드 1 + 서브 2~4. 서브가 홀수면 마지막 한 꼭지는 폭 전체(그림 + 글)로 눕힌다.
   function storiesHTML(list) {
     if (!list || !list.length) return "";
@@ -639,11 +848,25 @@
 
   function renderIssue(issue) {
     var lead = issue.lead || {};
+    var soul = issue.edition === "sunday-soul";
     var html = "";
+
+    document.body.classList.toggle("edition-soul", soul);
+    var eyebrowEl = document.querySelector(".mast .eyebrow");
+    var wordmarkEl = document.querySelector(".mast .wordmark");
+    if (eyebrowEl) eyebrowEl.textContent = soul ? (issue.eyebrow || "주말 별책부록 · 매주 토요일 아침") : MAST.eyebrow;
+    if (wordmarkEl) wordmarkEl.innerHTML = soul ? '<span class="w1">SUNDAY</span> <span class="w2">SOUL</span>' : MAST.wordmark;
+    var themeEl = document.querySelector('meta[name="theme-color"]');
+    if (themeEl) themeEl.setAttribute("content", soul ? "#F6EDD8" : MAST.theme);
+
+    if (soul) {
+      html += soulStripHTML(issue.strip);
+      html += soulCoverHTML(issue.cover);
+    }
 
     html += '<article class="lead">';
     html += kickerHTML(lead.kicker || "리드", lead.no || "01");
-    html += '<h2 class="lead-title">' + esc(lead.title) + "</h2>";
+    html += '<h2 class="lead-title">' + (soul ? titleMarkHTML(lead.title, lead.mark) : esc(lead.title)) + "</h2>";
     html += figureHTML(lead, "lead-fig");
     html += '<div class="lead-body">' + (lead.body || []).map(function (p) {
       return "<p>" + esc(p) + "</p>";
@@ -653,6 +876,10 @@
     html += "</article>";
 
     html += storiesHTML(issue.stories || []);
+    if (soul) {
+      html += slangHTML(issue.slang);
+      html += puzzleHTML(issue.puzzle);
+    }
     html += vocabHTML(issue.vocab);
 
     $("paper").innerHTML = html;
@@ -663,8 +890,12 @@
     $("dateline-en").textContent = issue.dateEn || "";
     if (issue.tagline) $("tagline").textContent = issue.tagline;
 
-    document.title = (issue.issueNo ? "제" + issue.issueNo + "호 · " : "") +
-      (issue.dateKo || issue.id) + " — THE GLOBAL DISPATCH";
+    if (soul) {
+      document.title = "SUNDAY SOUL 창간호 · " + (issue.dateKo || issue.id) + " — SUNDAY SOUL";
+    } else {
+      document.title = (issue.issueNo ? "제" + issue.issueNo + "호 · " : "") +
+        (issue.dateKo || issue.id) + " — THE GLOBAL DISPATCH";
+    }
 
     $("issue-select").value = issue.id;
     var i = idxOf(issue.id);
@@ -681,7 +912,7 @@
   function renderChips() {
     $("chips").innerHTML = INDEX.issues.map(function (it) {
       return '<li><button class="chip" type="button" data-id="' + esc(it.id) + '">' +
-        esc(it.dateEn || it.id) + "</button></li>";
+        esc(it.chip || it.dateEn || it.id) + "</button></li>";
     }).join("");
     Array.prototype.forEach.call(document.querySelectorAll("#chips .chip"), function (b) {
       b.addEventListener("click", function () { openIssue(b.getAttribute("data-id")); });
@@ -730,7 +961,7 @@
         var start = (hash && idxOf(hash) >= 0) ? hash : INDEX.issues[0].id;
         openIssue(start);
         var note = $("foot-note");
-        note.textContent = "지금 " + INDEX.issues.length + "호 보관 중 · 매일 아침 한 호씩 이 자리에 쌓입니다. 새 호는 issues/날짜.json 파일로 추가됩니다.";
+        note.textContent = "지금 " + INDEX.issues.length + "호 보관 중 · 평일은 글로벌 디스패치, 토요일은 SUNDAY SOUL이 이 자리에 쌓입니다. 새 호는 issues/날짜.json 파일로 추가됩니다.";
       })
       .catch(function () {
         $("paper").innerHTML = '<div class="loading"><strong>지면을 불러오지 못했습니다</strong>잠시 뒤 새로고침해 주세요.</div>';
