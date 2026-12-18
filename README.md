@@ -10,7 +10,7 @@
 ## 새 호를 넣는 법
 
 1. `issues/YYYY-MM-DD.json` 파일을 아래 형식으로 만듭니다.
-2. 그림을 `assets/YYYY-MM-DD-lead.png`, `...-market.png` 처럼 넣습니다(이름은 자유).
+2. 그림을 `assets/YYYY-MM-DD-lead.jpg` 처럼 넣습니다(이름은 자유). 원본 PNG는 1.6MB가 넘어가니 폭 760~1100px JPEG(품질 86)로 줄여 넣으면 한 호가 1MB 안쪽으로 들어옵니다.
 3. `issues/index.json`의 `issues` 배열 **맨 앞**에 그 호의 요약 한 줄을 추가합니다.
 4. 커밋·푸시하면 1면이 자동으로 새 호로 바뀝니다.
 
@@ -27,13 +27,13 @@
   "lead": {
     "kicker": "리드 · 오늘의 첫 꼭지",
     "title": "제목 (말하듯이)",
-    "image": "assets/2026-12-19-lead.png",
+    "image": "assets/2026-12-19-lead.jpg",
     "alt": "그림 설명(스크린리더용)",
     "caption": "그림 캡션",
     "body": ["1단락", "2단락"]
   },
   "stories": [
-    { "kicker": "폴리마켓 · 판돈 동향", "title": "제목", "image": "assets/2026-12-19-market.png",
+    { "kicker": "폴리마켓 · 판돈 동향", "title": "제목", "image": "assets/2026-12-19-market.jpg",
       "alt": "", "caption": "", "body": ["..."] },
     { "kicker": "글로벌 극장가", "title": "제목", "body": ["..."] }
   ],
