@@ -137,7 +137,9 @@
   }
   .kicker::after{content:"";flex:1 1 auto;height:1px;background:linear-gradient(90deg,rgba(138,28,28,.4),rgba(138,28,28,0))}
   .fig{margin:0 0 clamp(16px,2vw,24px)}
-  .fig img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
+  .fig img,.fig video{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
+  .fig video{aspect-ratio:16/9;object-fit:cover}
+  .fig video::-webkit-media-controls{display:none!important}
   .fig figcaption{margin-top:9px;font-size:13.5px;font-weight:500;line-height:1.6;color:#3F3A35;letter-spacing:-0.005em}
   .body p{margin:0 0 .95em;word-break:keep-all;overflow-wrap:break-word;color:#1A1613;font-weight:400}
   .body p:last-child{margin-bottom:0}
@@ -216,7 +218,7 @@
   }
   .story .body{font-size:clamp(16.5px,1.45vw,17.5px);line-height:1.75;letter-spacing:-0.012em}
   .story .source-meta{font-size:12.5px}
-  .story .fig img{border-color:var(--rule-soft)}
+  .story .fig img,.story .fig video{border-color:var(--rule-soft)}
   .story .kicker{margin-bottom:8px}
 
   /* last card when the count is odd: full width, picture beside text */
@@ -230,7 +232,7 @@
   }
   .story.wide .wide-fig{grid-column:1;margin:0;align-self:start}
   .story.wide .wide-text{grid-column:2;grid-row:1;min-width:0}
-  .story.wide .wide-fig img{width:100%}
+  .story.wide .wide-fig img,.story.wide .wide-fig video{width:100%}
   .story.wide .wide-fig figcaption{margin-top:7px}
 
   /* text-only editorial card (a story without a picture) */
@@ -420,12 +422,81 @@
     return -1;
   }
 
+  var MP4_RE = /\.mp4(?:[?#]|$)/i;
+  function isMp4(v) { return MP4_RE.test(String(v || "")); }
+
+  // 그림 또는 영상 한 컷. art.video(또는 .mp4 경로)가 있으면 <video>로 그리고,
+  // poster가 없으면 art.image를 포스터로, art.image는 로드 실패 시 폴백 이미지로 쓴다.
   function figureHTML(art, cls, wrapCls) {
-    if (!art.image) return "";
-    return '<figure class="fig ' + (cls || "") + '">' +
-      '<img src="' + esc(art.image) + '" alt="' + esc(art.alt || "") + '" loading="lazy" decoding="async">' +
+    var hasVideo = !!(art.video || isMp4(art.image));
+    if (!hasVideo && !art.image) return "";
+    var inner;
+    if (hasVideo) {
+      var src = art.video || art.image;
+      var imgFallback = art.image && !isMp4(art.image) ? art.image : "";
+      var poster = art.poster || imgFallback;
+      var fallback = imgFallback || art.poster || "";
+      inner = '<video src="' + esc(src) + '"' +
+        (poster ? ' poster="' + esc(poster) + '"' : "") +
+        ' autoplay loop muted playsinline preload="metadata"' +
+        ' aria-label="' + esc(art.alt || "") + '"' +
+        (fallback ? ' data-fallback="' + esc(fallback) + '"' : "") + '>' +
+        '</video>';
+    } else {
+      inner = '<img src="' + esc(art.image) + '" alt="' + esc(art.alt || "") + '" loading="lazy" decoding="async">';
+    }
+    return '<figure class="fig ' + (cls || "") + '">' + inner +
       (art.caption ? '<figcaption>' + esc(art.caption) + '</figcaption>' : "") +
       '</figure>';
+  }
+
+  // 방금 그린 영상 요소를 살린다: 음소거 자동 재생 보장, 화면 밖이면 일시정지,
+  // 움직임 줄이기 설정은 정지 화면만, 로드 실패는 폴백 이미지로 교체.
+  function wireMedia() {
+    var videos = document.querySelectorAll("#paper video");
+    if (!videos.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Array.prototype.forEach.call(videos, function (v) {
+      v.muted = true;
+      v.defaultMuted = true;
+      v.setAttribute("muted", "");
+
+      function fallback() {
+        var src = v.getAttribute("data-fallback");
+        if (!src) return;
+        var img = document.createElement("img");
+        img.src = src;
+        img.alt = v.getAttribute("aria-label") || "";
+        img.decoding = "async";
+        if (v.parentNode) v.parentNode.replaceChild(img, v);
+      }
+      v.addEventListener("error", fallback);
+      var lastSource = v.querySelector("source:last-of-type");
+      if (lastSource) lastSource.addEventListener("error", fallback);
+
+      if (reduce) {
+        v.removeAttribute("autoplay");
+        v.removeAttribute("loop");
+        v.pause();
+        return;
+      }
+
+      function tryPlay() {
+        var p = v.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      }
+      tryPlay();
+
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          if (!document.body.contains(v)) { io.disconnect(); return; }
+          entries.forEach(function (e) {
+            if (e.isIntersecting) tryPlay(); else v.pause();
+          });
+        }, { threshold: 0.15 });
+        io.observe(v);
+      }
+    });
   }
 
   function bodyHTML(art) {
@@ -553,6 +624,7 @@
     html += vocabHTML(issue.vocab);
 
     $("paper").innerHTML = html;
+    wireMedia();
 
     $("vol").textContent = issue.volume || "";
     $("dateline-ko").textContent = issue.dateKo || "";
