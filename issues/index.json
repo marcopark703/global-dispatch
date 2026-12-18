@@ -1,6 +1,21 @@
 {
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "issues": [
+    {
+      "id": "2026-12-19",
+      "issueNo": 2,
+      "type": "dispatch",
+      "date": "2026-12-19",
+      "dateKo": "2026년 12월 19일 토요일",
+      "dateEn": "DEC 19, 2026",
+      "label": "제2호 · 2026년 12월 19일 (토)",
+      "lead": "AI가 13시간 만에 정부 서버 81대를 뚫었어요",
+      "vocab": [
+        "Vulnerability · Schwachstelle",
+        "Ceasefire · Waffenstillstand",
+        "Dude · Alter"
+      ]
+    },
     {
       "id": "2026-12-18",
       "issueNo": 1,
