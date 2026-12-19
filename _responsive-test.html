@@ -18,9 +18,14 @@ configs.forEach(function (c, i) {
   f.src = "index.html#" + c.id;
   document.getElementById("frames").appendChild(f);
   f.addEventListener("load", function () {
-    setTimeout(function () {
+    var tries = 0;
+    function measure() {
+      var d = f.contentDocument;
+      var ready = d && (d.querySelector("#paper .lead") || /지면을 불러오지 못했습니다|지면을 찾을 수 없습니다/.test(d.getElementById("paper").textContent));
+      if (!ready && tries < 40) { tries++; return setTimeout(measure, 200); }
+      setTimeout(function () {
       try {
-        var d = f.contentDocument;
+        d = f.contentDocument;
         var de = d.documentElement;
         var cw = de.clientWidth;
         var wide = [];
@@ -41,7 +46,9 @@ configs.forEach(function (c, i) {
       done++;
       lines.sort();
       document.getElementById("out").textContent = lines.join("\n");
-    }, 1800);
+      }, 700);
+    }
+    measure();
   });
 });
 </script>
