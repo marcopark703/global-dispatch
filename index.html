@@ -428,7 +428,9 @@
     font-size:clamp(12.5px,1.3vw,14px);font-weight:800;line-height:1.5;letter-spacing:-.005em;text-align:center;
   }
   .soul-strip .soul-strip-tag{background:var(--soul-yellow);color:#14110F;padding:1px 9px;font-weight:900;letter-spacing:.06em;white-space:nowrap}
-  .soul-cover{width:min(100%,500px);margin:0 auto clamp(20px,2.8vw,32px)}
+  /* 표지는 첫 화면에 지면 폭 가득 크게. 오른쪽 그림자 5px이 지면 밖으로 삐져나오지 않도록
+     폭 상한에서 5px를 빼고, 넓은 화면에서만 원본 해상도(864px)에서 멈춘다. */
+  .soul-cover{width:100%;max-width:min(864px,calc(100% - 5px));margin:0 auto clamp(20px,2.8vw,32px)}
   .soul-cover img{display:block;width:100%;height:auto;border:3px solid #14110F;box-shadow:5px 5px 0 var(--soul-red)}
   .soul-cover figcaption{margin-top:12px;text-align:center;font-size:13px;font-weight:700;line-height:1.55;color:#33291F;letter-spacing:-.005em}
 
@@ -871,8 +873,9 @@
     if (themeEl) themeEl.setAttribute("content", soul ? "#F6EDD8" : MAST.theme);
 
     if (soul) {
-      html += soulStripHTML(issue.strip);
+      // 표지를 기사 영역 맨 위에 먼저 두고, 띠지는 그 아래에 붙인다.
       html += soulCoverHTML(issue.cover);
+      html += soulStripHTML(issue.strip);
     }
 
     html += '<article class="lead">';
