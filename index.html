@@ -25,6 +25,7 @@
     --rule-soft:#C6BBA8;
     --accent:#8A1C1C;
     --pad-x:clamp(14px,2.6vw,40px);
+    --body-scale:1;
     --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box}
@@ -138,6 +139,23 @@
     background-position:calc(100% - 15px) calc(50% + 1px),calc(100% - 10px) calc(50% + 1px);
     background-repeat:no-repeat;
   }
+  /* ---------- body font size control (A- / A+) ---------- */
+  .fontsize-ctrl{
+    flex:0 0 auto;display:inline-flex;align-items:center;
+    border:1px solid var(--rule-soft);border-radius:0;background:transparent;
+  }
+  .fs-btn{
+    appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+    height:27px;padding:0 8px;
+    font-family:var(--font);font-weight:800;line-height:1;letter-spacing:-.01em;
+    color:var(--ink);background:transparent;border:0;border-radius:0;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .fs-btn + .fs-btn{border-left:1px solid var(--rule-soft)}
+  .fs-btn:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+  .fs-btn:disabled{opacity:.3;cursor:default}
+  .fs-btn.fs-minus{font-size:12.5px}
+  .fs-btn.fs-plus{font-size:16.5px}
 
   /* ---------- shared type ---------- */
   .kicker{
@@ -198,8 +216,8 @@
   }
   .lead-body{
     max-width:71ch;margin:0 auto;
-    font-size:clamp(18px,1.75vw,20.5px);
-    line-height:1.75;letter-spacing:-0.014em;
+    font-size:calc(clamp(18px,1.75vw,20.5px) * var(--body-scale));
+    line-height:calc(1.47 + var(--body-scale) * .28);letter-spacing:-0.014em;
   }
   .lead-body p{word-break:keep-all;overflow-wrap:break-word}
   @media (min-width:1001px){
@@ -210,8 +228,8 @@
     }
   }
   .lead-body p:first-child{
-    font-size:clamp(18.5px,1.8vw,20.5px);
-    line-height:1.74;font-weight:500;letter-spacing:-0.018em;color:#0F0C0A;
+    font-size:calc(clamp(18.5px,1.8vw,20.5px) * var(--body-scale));
+    line-height:calc(1.48 + var(--body-scale) * .26);font-weight:500;letter-spacing:-0.018em;color:#0F0C0A;
   }
   .endmark{margin:clamp(18px,2.2vw,26px) 0 0;text-align:center;color:var(--rule-soft);font-size:12px;letter-spacing:.5em}
 
@@ -235,7 +253,7 @@
     text-wrap:balance;
     color:#0C0A09;
   }
-  .story .body{font-size:clamp(16.5px,1.45vw,17.5px);line-height:1.75;letter-spacing:-0.012em}
+  .story .body{font-size:calc(clamp(16.5px,1.45vw,17.5px) * var(--body-scale));line-height:calc(1.47 + var(--body-scale) * .28);letter-spacing:-0.012em}
   .story .source-meta{font-size:12.5px}
   .story .fig img,.story .fig video{border-color:var(--rule-soft)}
   .story .kicker{margin-bottom:8px}
@@ -341,7 +359,7 @@
   .vtip{
     margin:11px 0 0;padding-top:10px;
     border-top:1px dotted var(--rule-soft);
-    font-size:13.5px;line-height:1.7;letter-spacing:-0.005em;color:#2B2620;word-break:keep-all;
+    font-size:calc(13.5px * var(--body-scale));line-height:calc(1.44 + var(--body-scale) * .26);letter-spacing:-0.005em;color:#2B2620;word-break:keep-all;
   }
   .vocab-foot{
     margin:clamp(12px,1.6vw,16px) 0 0;
@@ -406,6 +424,9 @@
   body.edition-soul .nav-btn{border-color:#14110F}
   body.edition-soul .nav-btn:hover:not(:disabled){background:var(--soul-red);border-color:#14110F;color:#FFF}
   body.edition-soul select{border-color:#14110F}
+  body.edition-soul .fontsize-ctrl{border-color:#14110F}
+  body.edition-soul .fs-btn + .fs-btn{border-left-color:#14110F}
+  body.edition-soul .fs-btn:hover:not(:disabled){background:var(--soul-red);color:#FFF}
   body.edition-soul .kicker{gap:8px;color:#14110F}
   body.edition-soul .kicker .knum{background:#14110F;color:var(--soul-yellow);border-color:#14110F;font-weight:900}
   body.edition-soul .kicker > span:not(.knum){display:inline-block;background:#14110F;color:#FFF8E1;padding:3px 11px 2px;font-size:12.5px;font-weight:800;letter-spacing:.12em}
@@ -467,7 +488,7 @@
   .scard-word{display:inline-block;margin:0 0 10px;padding:0 4px 0 0;font-size:clamp(24px,2.5vw,32px);font-weight:900;letter-spacing:-.04em;color:#14110F;background:linear-gradient(transparent 58%, var(--soul-yellow) 58%)}
   .scard dl{margin:0}
   .scard dt{display:inline-block;margin:0 6px 2px 0;padding:1px 7px;background:#14110F;color:#FFF8E1;font-size:12px;font-weight:800;vertical-align:2px}
-  .scard dd{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:#1A1613;word-break:keep-all;overflow-wrap:break-word}
+  .scard dd{margin:0 0 10px;font-size:calc(14.5px * var(--body-scale));line-height:calc(1.44 + var(--body-scale) * .26);color:#1A1613;word-break:keep-all;overflow-wrap:break-word}
   .scard dd.sex{margin-top:-4px;padding:6px 9px;background:#FFF;border:1px dashed #14110F;font-weight:600;color:#14110F}
   .slang-foot{margin:clamp(10px,1.4vw,14px) 0 0;padding-top:10px;border-top:2px dotted #14110F;font-size:12.5px;color:#4A3D30}
 
@@ -530,7 +551,7 @@
     .story.pb{border-bottom:0;padding-bottom:0;margin-bottom:0}
     .stories .story--text:not(:first-child){margin-left:0}
     .story--text{padding:clamp(16px,4vw,22px)}
-    .lead-body{font-size:18.5px;line-height:1.75}
+    .lead-body{font-size:calc(18.5px * var(--body-scale));line-height:calc(1.47 + var(--body-scale) * .28)}
     .vocab-note{text-align:left}
     .slang-grid{grid-template-columns:1fr}
     .scard{padding:clamp(12px,2.6vw,16px) 0}
@@ -573,6 +594,10 @@
         <select id="issue-select" aria-label="호수 선택"></select>
       </div>
       <button class="nav-btn" id="btn-next" type="button" title="더 최근 호">다음 호 →</button>
+      <div class="fontsize-ctrl" role="group" aria-label="본문 글자 크기">
+        <button class="fs-btn fs-minus" id="btn-font-minus" type="button" aria-label="본문 글자 작게" title="본문 글자 작게">A-</button>
+        <button class="fs-btn fs-plus" id="btn-font-plus" type="button" aria-label="본문 글자 크게" title="본문 글자 크게">A+</button>
+      </div>
     </nav>
 
     <main id="paper">
@@ -1059,6 +1084,30 @@
   $("btn-next").addEventListener("click", function () {
     var i = idxOf(currentId); if (i > 0) openIssue(INDEX.issues[i - 1].id);
   });
+
+  // 본문 글자 크기(A- / A+): 본문 계열(--body-scale)만 4단계로 조절하고 localStorage에 기억한다.
+  var BODY_SCALES = [0.9, 1.0, 1.14, 1.28];
+  var BODY_SCALE_KEY = "gd_body_scale_idx";
+  var bodyScaleIdx = 1;
+  function loadBodyScaleIdx() {
+    try {
+      var v = parseInt(localStorage.getItem(BODY_SCALE_KEY), 10);
+      if (!isNaN(v) && v >= 0 && v < BODY_SCALES.length) return v;
+    } catch (e) {}
+    return 1;
+  }
+  function applyBodyScale(idx) {
+    if (idx < 0) idx = 0;
+    if (idx > BODY_SCALES.length - 1) idx = BODY_SCALES.length - 1;
+    bodyScaleIdx = idx;
+    document.documentElement.style.setProperty("--body-scale", String(BODY_SCALES[idx]));
+    $("btn-font-minus").disabled = (idx <= 0);
+    $("btn-font-plus").disabled = (idx >= BODY_SCALES.length - 1);
+    try { localStorage.setItem(BODY_SCALE_KEY, String(idx)); } catch (e) {}
+  }
+  $("btn-font-minus").addEventListener("click", function () { applyBodyScale(bodyScaleIdx - 1); });
+  $("btn-font-plus").addEventListener("click", function () { applyBodyScale(bodyScaleIdx + 1); });
+  applyBodyScale(loadBodyScaleIdx());
   window.addEventListener("hashchange", function () {
     var id = (location.hash || "").replace(/^#\/?/, "");
     if (id && id !== currentId && idxOf(id) >= 0) openIssue(id);
