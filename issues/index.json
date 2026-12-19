@@ -1,6 +1,21 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "issues": [
+    {
+      "id": "2026-12-20",
+      "issueNo": 3,
+      "type": "dispatch",
+      "date": "2026-12-20",
+      "dateKo": "2026년 12월 20일 일요일",
+      "dateEn": "DEC 20, 2026",
+      "label": "제3호 · 2026년 12월 20일 (일)",
+      "lead": "호르무즈 유조선 공격 200건 넘었어요… 이란은 '기뢰', 미국은 '아니'",
+      "vocab": [
+        "Mine · Seemine",
+        "Explosive · Sprengstoff",
+        "Lowkey · irgendwie"
+      ]
+    },
     {
       "id": "2026-12-19-soul",
       "edition": "sunday-soul",
