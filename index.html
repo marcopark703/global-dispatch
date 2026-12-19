@@ -389,6 +389,8 @@
   body.edition-soul .sheet::after{border:1px solid rgba(20,17,15,.5)}
   body.edition-soul ::selection{background:rgba(255,217,40,.7);color:#14110F}
   body.edition-soul .eyebrow{color:#14110F;font-weight:800;letter-spacing:.2em}
+  /* 표지 이미지에 SUNDAY SOUL·창간호·날짜가 들어 있어 HTML 마스트헤드는 감춘다. */
+  body.edition-soul .mast{display:none}
   body.edition-soul .wordmark{letter-spacing:-.03em;line-height:.92}
   body.edition-soul .wordmark .w1{color:var(--soul-red);font-weight:900;letter-spacing:-.03em;text-shadow:3px 3px 0 #14110F}
   body.edition-soul .wordmark .w2{color:var(--soul-teal);font-weight:900;font-style:italic;letter-spacing:-.03em;text-shadow:3px 3px 0 var(--soul-yellow)}
@@ -428,9 +430,9 @@
     font-size:clamp(12.5px,1.3vw,14px);font-weight:800;line-height:1.5;letter-spacing:-.005em;text-align:center;
   }
   .soul-strip .soul-strip-tag{background:var(--soul-yellow);color:#14110F;padding:1px 9px;font-weight:900;letter-spacing:.06em;white-space:nowrap}
-  /* 표지는 첫 화면에 지면 폭 가득 크게. 오른쪽 그림자 5px이 지면 밖으로 삐져나오지 않도록
-     폭 상한에서 5px를 빼고, 넓은 화면에서만 원본 해상도(864px)에서 멈춘다. */
-  .soul-cover{width:100%;max-width:min(864px,calc(100% - 5px));margin:0 auto clamp(20px,2.8vw,32px)}
+  /* 표지는 .issuebar 위 맨 꼭대기(#soul-top-cover)에 지면 폭 가득 크게. 오른쪽 그림자 5px이
+     지면 밖으로 삐져나오지 않도록 폭 상한에서 5px를 빼고, 넓은 화면에서만 원본 해상도(864px)에서 멈춘다. */
+  .soul-cover{width:100%;max-width:min(864px,calc(100% - 5px));margin:0 auto 14px}
   .soul-cover img{display:block;width:100%;height:auto;border:3px solid #14110F;box-shadow:5px 5px 0 var(--soul-red)}
   .soul-cover figcaption{margin-top:12px;text-align:center;font-size:13px;font-weight:700;line-height:1.55;color:#33291F;letter-spacing:-.005em}
 
@@ -535,6 +537,8 @@
         <span id="dateline-en">DEC 18, 2026</span>
       </div>
     </header>
+
+    <div id="soul-top-cover"></div>
 
     <nav class="issuebar" aria-label="호수 선택">
       <button class="nav-btn" id="btn-prev" type="button" title="더 오래된 호">← 지난 호</button>
@@ -872,9 +876,13 @@
     var themeEl = document.querySelector('meta[name="theme-color"]');
     if (themeEl) themeEl.setAttribute("content", soul ? "#F6EDD8" : MAST.theme);
 
+    // SUNDAY SOUL 표지는 호수 선택 바(.issuebar) 위, 지면 맨 꼭대기에 둔다.
+    // 일반 글로벌 디스패치로 돌아가면 이 자리는 비운다.
+    var topCoverEl = $("soul-top-cover");
+    if (topCoverEl) topCoverEl.innerHTML = soul ? soulCoverHTML(issue.cover) : "";
+
     if (soul) {
-      // 표지를 기사 영역 맨 위에 먼저 두고, 띠지는 그 아래에 붙인다.
-      html += soulCoverHTML(issue.cover);
+      // 빨간 띠지는 표지 아래(호수 선택 바 다음) 본문 시작 부분에 붙인다.
       html += soulStripHTML(issue.strip);
     }
 
