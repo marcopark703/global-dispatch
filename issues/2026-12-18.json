@@ -146,6 +146,7 @@
     "words": [
       {
         "en": "Veto",
+        "enPron": "/ˈviː.toʊ/",
         "de": "Veto",
         "dePron": "베토",
         "ko": "거부권",
@@ -153,6 +154,7 @@
       },
       {
         "en": "Refund",
+        "enPron": "/ˈriː.fʌnd/",
         "de": "Rückerstattung",
         "dePron": "뤽에어슈타퉁",
         "ko": "환불",
@@ -160,6 +162,7 @@
       },
       {
         "en": "Bro",
+        "enPron": "/broʊ/",
         "de": "Bruder",
         "dePron": "부루다",
         "ko": "친구 / 형제",

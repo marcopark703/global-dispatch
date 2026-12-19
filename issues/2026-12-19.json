@@ -194,6 +194,7 @@
     "words": [
       {
         "en": "Vulnerability",
+        "enPron": "/ˌvʌl.nɚ.əˈbɪl.ə.ti/",
         "de": "Schwachstelle",
         "dePron": "슈바흐슈텔레",
         "ko": "취약점",
@@ -201,6 +202,7 @@
       },
       {
         "en": "Ceasefire",
+        "enPron": "/ˈsiːs.faɪr/",
         "de": "Waffenstillstand",
         "dePron": "바펜슈틸슈탄트",
         "ko": "휴전",
@@ -208,6 +210,7 @@
       },
       {
         "en": "Dude",
+        "enPron": "/duːd/",
         "de": "Alter",
         "dePron": "알터",
         "ko": "야, 친구",

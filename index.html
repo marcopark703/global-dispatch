@@ -328,6 +328,11 @@
     display:inline-block;margin-left:6px;
     font-size:13px;font-weight:500;letter-spacing:0;color:#3F3A35;
   }
+  .vpron-en{
+    display:inline-block;margin-left:7px;max-width:100%;
+    font-size:12.5px;font-weight:300;letter-spacing:0;line-height:1.4;color:#5C554E;
+    vertical-align:baseline;white-space:normal;overflow-wrap:anywhere;
+  }
   .vword-ko{
     display:inline-block;
     font-size:clamp(13.5px,1.3vw,15.5px);font-weight:700;letter-spacing:-0.015em;line-height:1.4;
@@ -905,7 +910,8 @@
     v.words.forEach(function (w, i) {
       html += '<article class="vcard">';
       html += '<p class="vcard-no">' + pad2(i + 1) + " / " + pad2(v.words.length) + "</p>";
-      html += '<p class="vrow"><span class="vlang">EN</span><span class="vword vword-en">' + esc(w.en) + "</span></p>";
+      html += '<p class="vrow"><span class="vlang">EN</span><span class="vword vword-en">' + esc(w.en) +
+        (w.enPron ? '<span class="vpron vpron-en">' + esc(w.enPron) + "</span>" : "") + "</span></p>";
       html += '<p class="vrow"><span class="vlang">DE</span><span class="vword vword-de">' + esc(w.de) +
         (w.dePron ? '<span class="vpron">' + esc(w.dePron) + "</span>" : "") + "</span></p>";
       html += '<p class="vrow"><span class="vlang">KO</span><span class="vword vword-ko">' + esc(w.ko) + "</span></p>";
