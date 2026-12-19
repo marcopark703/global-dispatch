@@ -15,7 +15,7 @@ configs.forEach(function (c, i) {
   var f = document.createElement("iframe");
   f.width = c.w; f.height = 600;
   f.dataset.id = c.id; f.dataset.w = c.w;
-  f.src = "index.html#" + c.id;
+  f.src = "index.html?v=" + Date.now() + "#" + c.id;
   document.getElementById("frames").appendChild(f);
   f.addEventListener("load", function () {
     var tries = 0;
