@@ -368,7 +368,15 @@
 
   /* ---------- footer ---------- */
   .foot{margin-top:clamp(28px,3.6vw,46px);padding-top:16px;border-top:1px solid var(--rule)}
-  .foot-title{font-size:12.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#3F3A35;margin:0}
+  /* 하단 아카이브: 글로벌 디스패치(일간)와 SUNDAY SOUL(주말 별책부록)을 두 구역으로 나눠 쌓는다. */
+  .archive{display:grid;gap:clamp(14px,1.8vw,18px)}
+  .archive-group{min-width:0}
+  .archive-group + .archive-group{padding-top:clamp(12px,1.6vw,16px);border-top:1px solid var(--rule-soft)}
+  .archive-group[hidden]{display:none}
+  .archive-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0}
+  .foot-title{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#3F3A35;margin:0}
+  .foot-title-sub{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#3F3A35}
+  .archive-group--soul .foot-title{color:var(--accent)}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
   .chip{
     appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
@@ -473,6 +481,7 @@
   body.edition-soul .chip--soul .chip-no{color:var(--soul-red)}
   body.edition-soul .chip--soul:hover .chip-badge,body.edition-soul .chip--soul[aria-current="true"] .chip-badge{background:#14110F;color:var(--soul-yellow)}
   body.edition-soul .chip--soul:hover .chip-no,body.edition-soul .chip--soul[aria-current="true"] .chip-no{color:#FFF}
+  body.edition-soul .archive-group + .archive-group{border-top-color:#B39A6B}
   body.edition-soul .foot-brand{color:#33291F}
   body.edition-soul .loading strong{color:#14110F}
 
@@ -633,8 +642,17 @@
     </main>
 
     <footer class="foot">
-      <p class="foot-title">아카이브</p>
-      <ul class="chips" id="chips"></ul>
+      <div class="archive">
+        <section class="archive-group archive-group--dispatch" id="archive-dispatch" aria-labelledby="archive-dispatch-title">
+          <h2 class="archive-head"><span class="foot-title" id="archive-dispatch-title">글로벌 디스패치</span><span class="foot-title-sub">일간</span></h2>
+          <ul class="chips" id="chips-dispatch"></ul>
+        </section>
+        <!-- SUNDAY SOUL 구역: 다음 호부터 표지 가판대로 키울 수 있게 별도 섹션으로 둔다. -->
+        <section class="archive-group archive-group--soul" id="archive-soul" aria-labelledby="archive-soul-title">
+          <h2 class="archive-head"><span class="foot-title" id="archive-soul-title">SUNDAY SOUL</span><span class="foot-title-sub">토요일 별책부록</span></h2>
+          <ul class="chips" id="chips-soul"></ul>
+        </section>
+      </div>
       <p class="foot-note" id="foot-note">매일 아침 한 호씩, 이 자리에 쌓입니다.</p>
       <p class="foot-brand">The Global Dispatch · 레딧 · 폴리마켓 · 글로벌 화제 아카이브</p>
     </footer>
@@ -672,8 +690,8 @@
     if (isSoulIssue(it) && +it.issueNo === 1) return "창간호";
     return "제" + it.issueNo + "호";
   }
-  // <select>는 HTML 배지를 못 넣으므로 별책부록은 "SUNDAY SOUL" 접두사로 구분한다.
-  // 일간호는 날짜만("2026.12.20 (일)"), SUNDAY SOUL은 날짜 없이 호수만("SUNDAY SOUL 창간호") 표시한다.
+  // 드롭다운에는 지금 보고 있는 시리즈의 호수만 넣는다(두 시리즈를 한 목록에 섞지 않는다).
+  // 글로벌 디스패치(일간)는 날짜만("2026.12.20 (일)"), SUNDAY SOUL은 "SUNDAY SOUL 창간호"처럼 배지 대신 접두사로 구분한다.
   function issueOptionText(it) {
     if (isSoulIssue(it)) {
       var no = issueNoKo(it);
@@ -692,6 +710,24 @@
 
   function idxOf(id) {
     for (var i = 0; i < INDEX.issues.length; i++) if (INDEX.issues[i].id === id) return i;
+    return -1;
+  }
+
+  // 시리즈 구분: 일간 THE GLOBAL DISPATCH("dispatch")와 주말 별책부록 SUNDAY SOUL("sunday-soul").
+  // ← 지난 호 / 다음 호는 같은 시리즈 안에서만 움직인다.
+  function seriesOf(it) { return isSoulIssue(it) ? "sunday-soul" : "dispatch"; }
+  function seriesOfId(id) {
+    var list = [];
+    var cur = idxOf(id) >= 0 ? INDEX.issues[idxOf(id)] : null;
+    if (!cur) return list;
+    var s = seriesOf(cur);
+    for (var i = 0; i < INDEX.issues.length; i++) {
+      if (seriesOf(INDEX.issues[i]) === s) list.push(INDEX.issues[i]);
+    }
+    return list; // 최신순
+  }
+  function posInSeries(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return i;
     return -1;
   }
 
@@ -1062,40 +1098,60 @@
       document.title = (shortDateKo(issue.date) || issue.dateKo || issue.id) + " — THE GLOBAL DISPATCH";
     }
 
+    // 이전·다음 호: 현재 호와 같은 시리즈(일간 dispatch / 주간 sunday-soul) 목록 안에서만 이동
+    var series = seriesOfId(issue.id);
+    var si = posInSeries(series, issue.id);
+    $("btn-prev").disabled = (si < 0 || si >= series.length - 1);
+    $("btn-next").disabled = (si <= 0);
+    // 드롭다운도 현재 시리즈 호수만 담는다. 다른 시리즈로는 하단 아카이브에서 건너간다.
+    renderNav(issue.id);
     $("issue-select").value = issue.id;
-    var i = idxOf(issue.id);
-    $("btn-prev").disabled = (i < 0 || i >= INDEX.issues.length - 1);
-    $("btn-next").disabled = (i <= 0);
 
-    Array.prototype.forEach.call(document.querySelectorAll("#chips .chip"), function (b) {
+    Array.prototype.forEach.call(document.querySelectorAll(".archive .chip"), function (b) {
       b.setAttribute("aria-current", b.getAttribute("data-id") === issue.id ? "true" : "false");
     });
 
     if (history.replaceState) history.replaceState(null, "", "#" + issue.id);
   }
 
-  function renderChips() {
-    $("chips").innerHTML = INDEX.issues.map(function (it) {
-      var soul = isSoulIssue(it);
+  // 아카이브 칩 하나: 일간은 날짜 칩, SUNDAY SOUL은 붉은 SUNDAY SOUL 배지 + 호수 칩.
+  function chipHTML(it) {
+    var soul = isSoulIssue(it);
+    var inner = "";
+    if (soul) {
+      inner += '<span class="chip-badge">SUNDAY SOUL</span>';
       var no = issueNoKo(it);
-      var inner = "";
-      if (soul) {
-        inner += '<span class="chip-badge">SUNDAY SOUL</span>';
-        if (no) inner += '<span class="chip-no">' + esc(no) + "</span>";
-      } else {
-        var ds = shortDateKo(it.date) || it.label || it.dateKo || it.id;
-        inner += '<span class="chip-date">' + esc(ds) + "</span>";
-      }
-      return '<li><button class="chip' + (soul ? " chip--soul" : "") + '" type="button" data-id="' + esc(it.id) + '">' +
-        inner + "</button></li>";
-    }).join("");
-    Array.prototype.forEach.call(document.querySelectorAll("#chips .chip"), function (b) {
-      b.addEventListener("click", function () { openIssue(b.getAttribute("data-id")); });
-    });
+      if (no) inner += '<span class="chip-no">' + esc(no) + "</span>";
+    } else {
+      var ds = shortDateKo(it.date) || it.label || it.dateKo || it.id;
+      inner += '<span class="chip-date">' + esc(ds) + "</span>";
+    }
+    return '<li><button class="chip' + (soul ? " chip--soul" : "") + '" type="button" data-id="' + esc(it.id) + '">' +
+      inner + "</button></li>";
   }
 
-  function renderNav() {
-    $("issue-select").innerHTML = INDEX.issues.map(function (it) {
+  // 하단 아카이브: 글로벌 디스패치(일간 날짜 칩) / SUNDAY SOUL(별책부록 칩) 두 구역으로 나누고
+  // 안내 문구는 두 시리즈의 보관 호수를 동적으로 집계한다.
+  function renderArchive() {
+    var dispatch = [], soul = [];
+    INDEX.issues.forEach(function (it) { (isSoulIssue(it) ? soul : dispatch).push(it); });
+    $("chips-dispatch").innerHTML = dispatch.map(chipHTML).join("");
+    $("chips-soul").innerHTML = soul.map(chipHTML).join("");
+    $("archive-dispatch").hidden = !dispatch.length;
+    $("archive-soul").hidden = !soul.length;
+    Array.prototype.forEach.call(document.querySelectorAll(".archive .chip"), function (b) {
+      b.addEventListener("click", function () { openIssue(b.getAttribute("data-id")); });
+    });
+    var parts = [];
+    if (dispatch.length) parts.push("일간 글로벌 디스패치 " + dispatch.length + "호");
+    if (soul.length) parts.push("SUNDAY SOUL " + soul.length + "호");
+    $("foot-note").textContent = parts.length ? parts.join(" · ") + " 보관 중" : "매일 아침 한 호씩, 이 자리에 쌓입니다.";
+  }
+
+  // id가 속한 시리즈의 호수만 최신순으로 <select>에 채운다. id를 못 찾으면 기본 진입호의 시리즈.
+  function renderNav(id) {
+    var items = seriesOfId(id && idxOf(id) >= 0 ? id : defaultIssueId());
+    $("issue-select").innerHTML = items.map(function (it) {
       return '<option value="' + esc(it.id) + '">' + esc(issueOptionText(it)) + "</option>";
     }).join("");
   }
@@ -1121,8 +1177,8 @@
     // 로컬 미리보기(오프라인)용 훅: window.__PREVIEW__ 가 있으면 파일을 읽지 않습니다.
     if (window.__PREVIEW__ && window.__PREVIEW__.index) {
       INDEX = window.__PREVIEW__.index;
-      renderNav(); renderChips();
       var first = hash && idxOf(hash) >= 0 ? hash : defaultIssueId();
+      renderNav(first); renderArchive();
       openIssue(first, true);
       return;
     }
@@ -1132,11 +1188,9 @@
       .then(function (data) {
         INDEX = data;
         if (!INDEX.issues || !INDEX.issues.length) throw new Error("empty");
-        renderNav(); renderChips();
         var start = (hash && idxOf(hash) >= 0) ? hash : defaultIssueId();
+        renderNav(start); renderArchive();
         openIssue(start);
-        var note = $("foot-note");
-        note.textContent = "지금 " + INDEX.issues.length + "호 보관 중 · 평일은 글로벌 디스패치, 토요일은 SUNDAY SOUL이 이 자리에 쌓입니다. 새 호는 issues/날짜.json 파일로 추가됩니다.";
       })
       .catch(function () {
         $("paper").innerHTML = '<div class="loading"><strong>지면을 불러오지 못했습니다</strong>잠시 뒤 새로고침해 주세요.</div>';
@@ -1145,10 +1199,14 @@
 
   $("issue-select").addEventListener("change", function (e) { openIssue(e.target.value); });
   $("btn-prev").addEventListener("click", function () {
-    var i = idxOf(currentId); if (i >= 0 && i < INDEX.issues.length - 1) openIssue(INDEX.issues[i + 1].id);
+    var series = seriesOfId(currentId);
+    var i = posInSeries(series, currentId);
+    if (i >= 0 && i < series.length - 1) openIssue(series[i + 1].id);
   });
   $("btn-next").addEventListener("click", function () {
-    var i = idxOf(currentId); if (i > 0) openIssue(INDEX.issues[i - 1].id);
+    var series = seriesOfId(currentId);
+    var i = posInSeries(series, currentId);
+    if (i > 0) openIssue(series[i - 1].id);
   });
 
   // 본문 글자 크기(A- / A+): 본문 계열(--body-scale)만 4단계로 조절하고 localStorage에 기억한다.
