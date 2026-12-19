@@ -422,7 +422,7 @@
   body.edition-soul .foot-brand{color:#33291F}
   body.edition-soul .loading strong{color:#14110F}
 
-  /* SUNDAY SOUL 전용 블록: 띠지·표지·말 사전·숨은그림찾기 */
+  /* SUNDAY SOUL 전용 블록: 띠지·표지·말 사전·다른그림찾기 */
   .soul-strip{
     display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 12px;
     margin:0 0 clamp(16px,2.2vw,24px);padding:9px 12px;
@@ -482,7 +482,27 @@
   .puzzle-list .pnum{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#14110F;color:var(--soul-yellow);font-size:12px;font-weight:900}
   .puzzle-answer{margin-top:12px}
   .puzzle-answer summary{display:inline-block;cursor:pointer;padding:5px 12px;background:#14110F;color:var(--soul-yellow);font-size:13px;font-weight:800;letter-spacing:.04em}
-  .puzzle-answer ul{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.8;color:#1A1613}
+  .puzzle-answer ul,.puzzle-answer ol{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.8;color:#1A1613}
+
+  /* 다른그림찾기(spotTheDifference): 넓은 화면(≥600px)은 두 그림을 나란히 2열, 좁은 화면은 위·아래 1열 */
+  .diff{forced-color-adjust:none;color-scheme:only light}
+  .diff-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(10px,1.6vw,18px);
+    margin:clamp(14px,2vw,22px) 0 0;align-items:start;
+  }
+  .diff-panel{margin:0;min-width:0}
+  .diff-panel-label{
+    display:inline-block;margin:0 0 6px;padding:2px 10px;
+    background:#14110F;color:var(--soul-yellow);
+    font-size:12px;font-weight:800;letter-spacing:.1em;line-height:1.5;
+  }
+  .diff-panel img{display:block;width:100%;max-width:100%;height:auto;border:2px solid #14110F;background:#fff}
+  .diff-caption{margin:10px 0 0;font-size:13.5px;font-weight:600;line-height:1.6;color:#33291F}
+  .diff-answer{margin-top:16px}
+  @media (max-width:599px){
+    .diff-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  }
 
   /* ---------- narrow ---------- */
   @media (max-width:900px){
@@ -761,6 +781,40 @@
     return html;
   }
 
+  // 다른그림찾기: 왼쪽 원본·오른쪽 다른 그림을 나란히 놓고 정답 접힘 토글을 단다.
+  function diffHTML(d) {
+    if (!d || !d.leftImage || !d.rightImage) return "";
+    var html = '<section class="puzzle diff" aria-labelledby="diff-title">';
+    html += '<div class="puzzle-head"><div>';
+    html += '<p class="puzzle-kicker">' + esc(d.kicker || "다른그림찾기") + "</p>";
+    html += '<h2 class="puzzle-title" id="diff-title">' + esc(d.title || "레트로 흑백 다른그림찾기") + "</h2>";
+    html += "</div>";
+    if (d.note) html += '<p class="puzzle-note">' + esc(d.note) + "</p>";
+    html += "</div>";
+    var panels = [
+      { src: d.leftImage, alt: d.leftAlt || "", label: d.leftLabel || "원본" },
+      { src: d.rightImage, alt: d.rightAlt || "", label: d.rightLabel || "다른 그림" }
+    ];
+    html += '<div class="diff-grid">';
+    panels.forEach(function (p) {
+      html += '<figure class="diff-panel">';
+      html += '<figcaption class="diff-panel-label">' + esc(p.label) + "</figcaption>";
+      html += '<img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" loading="lazy" decoding="async">';
+      html += "</figure>";
+    });
+    html += "</div>";
+    if (d.caption) html += '<p class="diff-caption">' + esc(d.caption) + "</p>";
+    if (d.answers && d.answers.length) {
+      html += '<details class="puzzle-answer diff-answer"><summary>정답 보기</summary><ol>';
+      d.answers.forEach(function (a) {
+        html += "<li><strong>" + esc(a.item) + "</strong> — " + esc(a.where) + "</li>";
+      });
+      html += "</ol></details>";
+    }
+    html += "</section>";
+    return html;
+  }
+
   function puzzleHTML(p) {
     if (!p || !p.image) return "";
     var html = '<section class="puzzle" aria-labelledby="puzzle-title">';
@@ -900,7 +954,8 @@
     html += storiesHTML(issue.stories || []);
     if (soul) {
       html += slangHTML(issue.slang);
-      html += puzzleHTML(issue.puzzle);
+      if (issue.spotTheDifference) html += diffHTML(issue.spotTheDifference);
+      else html += puzzleHTML(issue.puzzle);
     }
     html += vocabHTML(issue.vocab);
 
