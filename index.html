@@ -673,12 +673,13 @@
     return "제" + it.issueNo + "호";
   }
   // <select>는 HTML 배지를 못 넣으므로 별책부록은 "SUNDAY SOUL" 접두사로 구분한다.
+  // 일간호는 날짜만("2026.12.20 (일)"), SUNDAY SOUL은 날짜 없이 호수만("SUNDAY SOUL 창간호") 표시한다.
   function issueOptionText(it) {
-    var ds = shortDateKo(it.date);
-    if (!ds) return it.label || it.dateKo || it.id;
-    var no = issueNoKo(it);
-    if (isSoulIssue(it)) return "SUNDAY SOUL " + (no ? no + " · " : "") + ds;
-    return (no ? no + " · " : "") + ds;
+    if (isSoulIssue(it)) {
+      var no = issueNoKo(it);
+      return "SUNDAY SOUL" + (no ? " " + no : "");
+    }
+    return shortDateKo(it.date) || it.label || it.dateKo || it.id;
   }
 
   var INDEX = { issues: [] };
@@ -1056,11 +1057,9 @@
 
     if (soul) {
       var soulNo = issue.issueLabel || issueNoKo(issue);
-      document.title = "SUNDAY SOUL " + (soulNo ? soulNo + " · " : "") +
-        (issue.dateKo || issue.id) + " — SUNDAY SOUL";
+      document.title = "SUNDAY SOUL" + (soulNo ? " " + soulNo : "");
     } else {
-      document.title = (issue.issueNo ? "제" + issue.issueNo + "호 · " : "") +
-        (issue.dateKo || issue.id) + " — THE GLOBAL DISPATCH";
+      document.title = (shortDateKo(issue.date) || issue.dateKo || issue.id) + " — THE GLOBAL DISPATCH";
     }
 
     $("issue-select").value = issue.id;
@@ -1079,14 +1078,12 @@
     $("chips").innerHTML = INDEX.issues.map(function (it) {
       var soul = isSoulIssue(it);
       var no = issueNoKo(it);
-      var ds = shortDateKo(it.date) || it.label || it.dateKo || it.id;
       var inner = "";
       if (soul) {
         inner += '<span class="chip-badge">SUNDAY SOUL</span>';
         if (no) inner += '<span class="chip-no">' + esc(no) + "</span>";
-        inner += '<span class="chip-date">' + esc(ds) + "</span>";
       } else {
-        if (no) inner += '<span class="chip-no">' + esc(no) + '</span><span class="chip-sep" aria-hidden="true">·</span>';
+        var ds = shortDateKo(it.date) || it.label || it.dateKo || it.id;
         inner += '<span class="chip-date">' + esc(ds) + "</span>";
       }
       return '<li><button class="chip' + (soul ? " chip--soul" : "") + '" type="button" data-id="' + esc(it.id) + '">' +
