@@ -129,7 +129,7 @@
   .select-wrap{display:flex;align-items:center;gap:8px;margin:0 auto;min-width:0}
   .select-wrap label{flex:0 0 auto;font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#3F3A35}
   select{
-    appearance:none;cursor:pointer;min-width:0;max-width:100%;text-overflow:ellipsis;
+    appearance:none;cursor:pointer;min-width:300px;max-width:100%;text-overflow:ellipsis;
     font-family:var(--font);font-size:14px;font-weight:600;letter-spacing:-0.015em;
     color:var(--ink);background:transparent;
     border:1px solid var(--rule);border-radius:0;
@@ -371,13 +371,32 @@
   .foot-title{font-size:12.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#3F3A35;margin:0}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
   .chip{
-    appearance:none;cursor:pointer;
-    font-family:var(--font);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink-soft);
+    appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+    font-family:var(--font);font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--ink-soft);
     background:transparent;border:1px solid var(--rule-soft);border-radius:0;padding:5px 11px;
     transition:background .15s,color .15s,border-color .15s;
   }
+  .chip-no{font-weight:800;color:var(--ink);white-space:nowrap}
+  .chip-sep{color:#8B8378}
+  .chip-date{white-space:nowrap}
   .chip:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .chip:hover .chip-no{color:var(--paper)}
+  .chip:hover .chip-sep{color:inherit}
   .chip[aria-current="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .chip[aria-current="true"] .chip-no{color:var(--paper)}
+  .chip[aria-current="true"] .chip-sep{color:inherit}
+  /* SUNDAY SOUL 별책부록 칩: 붉은 SUNDAY SOUL 배지로 일반호와 한눈에 구별 */
+  .chip--soul{border-color:var(--accent);padding:4px 11px 4px 6px;gap:6px}
+  .chip-badge{
+    display:inline-block;padding:1px 7px 2px;background:var(--accent);color:#FFF8EC;
+    font-size:11px;font-weight:800;letter-spacing:.08em;line-height:1.5;white-space:nowrap;
+  }
+  .chip--soul .chip-no{color:var(--accent)}
+  .chip--soul .chip-date{color:var(--ink-soft)}
+  .chip--soul:hover,.chip--soul[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#FFF8EC}
+  .chip--soul:hover .chip-no,.chip--soul:hover .chip-date,
+  .chip--soul[aria-current="true"] .chip-no,.chip--soul[aria-current="true"] .chip-date{color:#FFF8EC}
+  .chip--soul:hover .chip-badge,.chip--soul[aria-current="true"] .chip-badge{background:#FFF8EC;color:var(--accent)}
   .foot-note{margin:18px 0 0;font-size:13px;line-height:1.7;color:#3F3A35;letter-spacing:-0.005em}
   .foot-brand{
     margin:16px 0 0;padding-top:12px;border-top:1px solid var(--rule-soft);
@@ -445,7 +464,15 @@
   body.edition-soul .source-meta a{text-decoration-color:rgba(200,30,30,.6)}
   body.edition-soul .endmark{color:var(--soul-red)}
   body.edition-soul .chip{border-color:#14110F;color:#14110F}
+  body.edition-soul .chip-no{color:#14110F}
+  body.edition-soul .chip-sep{color:#5A4E43}
   body.edition-soul .chip:hover,body.edition-soul .chip[aria-current="true"]{background:var(--soul-red);border-color:#14110F;color:#FFF}
+  body.edition-soul .chip:hover .chip-no,body.edition-soul .chip[aria-current="true"] .chip-no{color:#FFF}
+  body.edition-soul .chip--soul{border-color:#14110F}
+  body.edition-soul .chip--soul .chip-badge{background:var(--soul-red);color:#FFF8E1}
+  body.edition-soul .chip--soul .chip-no{color:var(--soul-red)}
+  body.edition-soul .chip--soul:hover .chip-badge,body.edition-soul .chip--soul[aria-current="true"] .chip-badge{background:#14110F;color:var(--soul-yellow)}
+  body.edition-soul .chip--soul:hover .chip-no,body.edition-soul .chip--soul[aria-current="true"] .chip-no{color:#FFF}
   body.edition-soul .foot-brand{color:#33291F}
   body.edition-soul .loading strong{color:#14110F}
 
@@ -563,6 +590,7 @@
     .eyebrow{letter-spacing:.18em;font-size:12px}
     .sheet{padding-left:clamp(12px,3.4vw,18px);padding-right:clamp(12px,3.4vw,18px)}
     .lead-title,.story-title{font-size:22px;line-height:1.32;letter-spacing:-0.035em}
+    select{font-size:13px}
   }
   @media print{
     body{background:#fff}
@@ -625,6 +653,33 @@
   var ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return ESC[c]; }); }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  var WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
+  // "2026-12-20" → "2026.12.20 (일)" — 하단 아카이브·호수 선택용 한국식 짧은 날짜
+  function shortDateKo(iso) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(iso || ""));
+    if (!m) return "";
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (isNaN(d.getTime())) return "";
+    return m[1] + "." + pad2(+m[2]) + "." + pad2(+m[3]) + " (" + WEEKDAYS_KO[d.getDay()] + ")";
+  }
+  function isSoulIssue(it) {
+    return !!it && (it.edition === "sunday-soul" || it.type === "sunday-soul");
+  }
+  // 일반호는 "제3호", SUNDAY SOUL은 1호가 "창간호"이고 그다음부터 "제2호"·"제3호"…
+  function issueNoKo(it) {
+    if (!it || !it.issueNo) return "";
+    if (isSoulIssue(it) && +it.issueNo === 1) return "창간호";
+    return "제" + it.issueNo + "호";
+  }
+  // <select>는 HTML 배지를 못 넣으므로 별책부록은 "SUNDAY SOUL" 접두사로 구분한다.
+  function issueOptionText(it) {
+    var ds = shortDateKo(it.date);
+    if (!ds) return it.label || it.dateKo || it.id;
+    var no = issueNoKo(it);
+    if (isSoulIssue(it)) return "SUNDAY SOUL " + (no ? no + " · " : "") + ds;
+    return (no ? no + " · " : "") + ds;
+  }
 
   var INDEX = { issues: [] };
   var currentId = null;
@@ -1000,7 +1055,9 @@
     if (issue.tagline) $("tagline").textContent = issue.tagline;
 
     if (soul) {
-      document.title = "SUNDAY SOUL 창간호 · " + (issue.dateKo || issue.id) + " — SUNDAY SOUL";
+      var soulNo = issue.issueLabel || issueNoKo(issue);
+      document.title = "SUNDAY SOUL " + (soulNo ? soulNo + " · " : "") +
+        (issue.dateKo || issue.id) + " — SUNDAY SOUL";
     } else {
       document.title = (issue.issueNo ? "제" + issue.issueNo + "호 · " : "") +
         (issue.dateKo || issue.id) + " — THE GLOBAL DISPATCH";
@@ -1020,8 +1077,20 @@
 
   function renderChips() {
     $("chips").innerHTML = INDEX.issues.map(function (it) {
-      return '<li><button class="chip" type="button" data-id="' + esc(it.id) + '">' +
-        esc(it.chip || it.dateEn || it.id) + "</button></li>";
+      var soul = isSoulIssue(it);
+      var no = issueNoKo(it);
+      var ds = shortDateKo(it.date) || it.label || it.dateKo || it.id;
+      var inner = "";
+      if (soul) {
+        inner += '<span class="chip-badge">SUNDAY SOUL</span>';
+        if (no) inner += '<span class="chip-no">' + esc(no) + "</span>";
+        inner += '<span class="chip-date">' + esc(ds) + "</span>";
+      } else {
+        if (no) inner += '<span class="chip-no">' + esc(no) + '</span><span class="chip-sep" aria-hidden="true">·</span>';
+        inner += '<span class="chip-date">' + esc(ds) + "</span>";
+      }
+      return '<li><button class="chip' + (soul ? " chip--soul" : "") + '" type="button" data-id="' + esc(it.id) + '">' +
+        inner + "</button></li>";
     }).join("");
     Array.prototype.forEach.call(document.querySelectorAll("#chips .chip"), function (b) {
       b.addEventListener("click", function () { openIssue(b.getAttribute("data-id")); });
@@ -1030,7 +1099,7 @@
 
   function renderNav() {
     $("issue-select").innerHTML = INDEX.issues.map(function (it) {
-      return '<option value="' + esc(it.id) + '">' + esc(it.label || it.dateKo || it.id) + "</option>";
+      return '<option value="' + esc(it.id) + '">' + esc(issueOptionText(it)) + "</option>";
     }).join("");
   }
 
