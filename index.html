@@ -31,12 +31,14 @@
   html{
     -webkit-text-size-adjust:100%;scroll-behavior:smooth;
     color-scheme:only light;
+    forced-color-adjust:none;
     background-color:#FAF7F0;
     color:#131110;
   }
   body{
     margin:0;
     color-scheme:only light;
+    forced-color-adjust:none;
     color:var(--ink);
     font-family:var(--font);
     font-size:16px;
@@ -580,6 +582,15 @@
     return -1;
   }
 
+  // 해시 없이 들어왔을 때 기본으로 열 호: SUNDAY SOUL 같은 별도 판(edition)을 건너뛰고
+  // 일반 THE GLOBAL DISPATCH 최신호를 연다. 목록 순서(INDEX.issues)는 최신순 그대로 둔다.
+  function defaultIssueId() {
+    for (var i = 0; i < INDEX.issues.length; i++) {
+      if (INDEX.issues[i].edition !== "sunday-soul") return INDEX.issues[i].id;
+    }
+    return (INDEX.issues[0] || {}).id;
+  }
+
   var MP4_RE = /\.mp4(?:[?#]|$)/i;
   function isMp4(v) { return MP4_RE.test(String(v || "")); }
 
@@ -947,7 +958,7 @@
     if (window.__PREVIEW__ && window.__PREVIEW__.index) {
       INDEX = window.__PREVIEW__.index;
       renderNav(); renderChips();
-      var first = hash && idxOf(hash) >= 0 ? hash : (INDEX.issues[0] || {}).id;
+      var first = hash && idxOf(hash) >= 0 ? hash : defaultIssueId();
       openIssue(first, true);
       return;
     }
@@ -958,7 +969,7 @@
         INDEX = data;
         if (!INDEX.issues || !INDEX.issues.length) throw new Error("empty");
         renderNav(); renderChips();
-        var start = (hash && idxOf(hash) >= 0) ? hash : INDEX.issues[0].id;
+        var start = (hash && idxOf(hash) >= 0) ? hash : defaultIssueId();
         openIssue(start);
         var note = $("foot-note");
         note.textContent = "지금 " + INDEX.issues.length + "호 보관 중 · 평일은 글로벌 디스패치, 토요일은 SUNDAY SOUL이 이 자리에 쌓입니다. 새 호는 issues/날짜.json 파일로 추가됩니다.";
