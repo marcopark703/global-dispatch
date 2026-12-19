@@ -123,10 +123,10 @@
   }
   .nav-btn:hover:not(:disabled){background:var(--ink);color:var(--paper);border-color:var(--ink)}
   .nav-btn:disabled{opacity:.3;cursor:default}
-  .select-wrap{display:flex;align-items:center;gap:8px;margin:0 auto}
-  .select-wrap label{font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#3F3A35}
+  .select-wrap{display:flex;align-items:center;gap:8px;margin:0 auto;min-width:0}
+  .select-wrap label{flex:0 0 auto;font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#3F3A35}
   select{
-    appearance:none;cursor:pointer;
+    appearance:none;cursor:pointer;min-width:0;max-width:100%;text-overflow:ellipsis;
     font-family:var(--font);font-size:14px;font-weight:600;letter-spacing:-0.015em;
     color:var(--ink);background:transparent;
     border:1px solid var(--rule);border-radius:0;
@@ -489,8 +489,8 @@
     .mast-meta{font-size:12px;letter-spacing:.08em;justify-content:center;text-align:center;gap:4px 14px}
     .mast-meta .mid{order:3;flex-basis:100%}
     .issuebar{gap:8px;padding:9px 0}
-    .select-wrap{order:-1;flex-basis:100%;margin:0 0 2px;justify-content:space-between}
-    select{flex:1 1 auto}
+    .select-wrap{order:-1;flex-basis:100%;margin:0 0 2px;justify-content:space-between;min-width:0}
+    select{flex:1 1 auto;min-width:0}
     .nav-btn{flex:1 1 auto;text-align:center}
     .stories{grid-template-columns:1fr}
     .story{padding-right:0!important;padding-left:0!important;border-left:0!important}
