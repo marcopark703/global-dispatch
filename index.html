@@ -664,7 +664,7 @@
           <ul class="chips" id="chips-soul"></ul>
         </section>
       </div>
-      <p class="foot-brand" id="foot-brand">THE GLOBAL DISPATCH · 미국 주식 · 글로벌 시장 (월~금)</p>
+      <p class="foot-brand" id="foot-brand">THE GLOBAL DISPATCH · 미국 주식 · 글로벌 시장</p>
     </footer>
   </div>
 </div>
@@ -1074,7 +1074,7 @@
     if (eyebrowEl) eyebrowEl.textContent = soul ? (issue.eyebrow || "주말 별책부록 · 매주 토요일 아침") : MAST.eyebrow;
     if (wordmarkEl) wordmarkEl.innerHTML = soul ? '<span class="w1">SUNDAY</span> <span class="w2">SOUL</span>' : MAST.wordmark;
     var footBrandEl = $("foot-brand");
-    if (footBrandEl) footBrandEl.textContent = soul ? "SUNDAY SOUL · 토요일 주간 발행" : "THE GLOBAL DISPATCH · 미국 주식 · 글로벌 시장 (월~금)";
+    if (footBrandEl) footBrandEl.textContent = soul ? "SUNDAY SOUL" : "THE GLOBAL DISPATCH · 미국 주식 · 글로벌 시장";
     var themeEl = document.querySelector('meta[name="theme-color"]');
     if (themeEl) themeEl.setAttribute("content", soul ? "#F6EDD8" : MAST.theme);
 
