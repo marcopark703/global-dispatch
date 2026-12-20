@@ -189,32 +189,68 @@
   ],
   "vocab": {
     "kicker": "Daily Vocab",
-    "title": "오늘의 영 · 독 · 한 단어 셋 — 기사 연계 2 + 슬랭 1",
-    "note": "오늘 기사에서 뽑은 단어 둘과 친구끼리 쓰는 슬랭 하나.",
+    "title": "오늘의 영단어 · 어원 확장 — 기사 연계 2 + 슬랭 1",
+    "note": "오늘 기사에서 뽑은 단어 둘과 친구끼리 쓰는 슬랭 하나. 어원과 확장 단어로 묶어 익혀요.",
     "words": [
       {
         "en": "Vulnerability",
         "enPron": "/ˌvʌl.nɚ.əˈbɪl.ə.ti/",
-        "de": "Schwachstelle",
-        "dePron": "슈바흐슈텔레",
         "ko": "취약점",
-        "tip": "오늘 1면의 AI 해킹 파도가 노린 게 서버의 '취약점'이었어요. 독일어 Schwachstelle는 '약한(schwach) 곳(Stelle)'이라는 뜻 그대로라 외우기 쉬워요."
+        "tip": "오늘 1면의 AI 해킹 파도가 노린 서버의 '취약점'. 라틴어 vulnus(상처) → vulnerare(상처 입히다) → vulnerable(취약한)로 이어져요. 공격이 '상처를 낼 수 있는' 틈이라는 뜻이에요.",
+        "family": [
+          {
+            "word": "vulnerable",
+            "ko": "취약한"
+          },
+          {
+            "word": "invulnerable",
+            "ko": "무적의"
+          },
+          {
+            "word": "vuln",
+            "ko": "취약점(보안 줄임말)"
+          }
+        ]
       },
       {
         "en": "Ceasefire",
         "enPron": "/ˈsiːs.faɪr/",
-        "de": "Waffenstillstand",
-        "dePron": "바펜슈틸슈탄트",
         "ko": "휴전",
-        "tip": "폴리마켓 기사의 크리스마스 '휴전'이에요. 독일어는 '무기(Waffen) 멈춤(Stillstand)'을 그대로 붙여 만든 단어예요."
+        "tip": "폴리마켓 기사의 크리스마스 '휴전'이에요. cease(멈추다) + fire(사격) → '사격을 멈추다'가 그대로 휴전이 됐어요. cease는 deceased(고인), ceaseless(끊임없는)로도 이어져요.",
+        "family": [
+          {
+            "word": "ceaseless",
+            "ko": "끊임없는"
+          },
+          {
+            "word": "deceased",
+            "ko": "고인"
+          },
+          {
+            "word": "cease-and-desist",
+            "ko": "중단 경고장"
+          }
+        ]
       },
       {
         "en": "Dude",
         "enPron": "/duːd/",
-        "de": "Alter",
-        "dePron": "알터",
         "ko": "야, 친구",
-        "tip": "오늘의 캐주얼 슬랭! 친한 친구를 '야, 얘'처럼 부를 때 쓰는 말이에요. 독일어 Alter는 원래 '나이 든 사람'인데, 친구끼리 '야!' 하고 부르는 말로 굳어졌어요."
+        "tip": "오늘의 캐주얼 슬랭! 1883년 뉴욕에서 '옷만 번지르르한 도시 남자'를 놀리던 말이었어요. 'Yankee Doodle'의 Doodle에서 나왔다는 설이 유력하고, 지금은 친한 친구를 부르는 '야, 얘'가 됐어요.",
+        "family": [
+          {
+            "word": "dude ranch",
+            "ko": "서부 체험 목장"
+          },
+          {
+            "word": "dudette",
+            "ko": "dude의 여성형"
+          },
+          {
+            "word": "dudebro",
+            "ko": "마초 남성(슬랭)"
+          }
+        ]
       }
     ],
     "foot": "내일 아침에 또 세 개. 기사에서 뽑은 단어 둘에 슬랭 하나를 붙여서 갑니다."

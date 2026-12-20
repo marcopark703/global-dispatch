@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light">
 <title>THE GLOBAL DISPATCH — 글로벌 디스패치</title>
-<meta name="description" content="매일 아침 레딧·폴리마켓·글로벌 화제를 쉽게 풀어 주는 오늘의 글로벌 이슈와 영·독·한 데일리 단어.">
+<meta name="description" content="매일 아침 레딧·폴리마켓·글로벌 화제를 쉽게 풀어 주는 오늘의 글로벌 이슈와 오늘의 영단어 · 어원 확장.">
 <meta name="theme-color" content="#FAF7F0">
 <meta property="og:title" content="THE GLOBAL DISPATCH — 글로벌 디스패치">
-<meta property="og:description" content="매일 아침 레딧·폴리마켓·글로벌 화제를 쉽게 풀어 주는 오늘의 글로벌 이슈와 영·독·한 데일리 단어.">
+<meta property="og:description" content="매일 아침 레딧·폴리마켓·글로벌 화제를 쉽게 풀어 주는 오늘의 글로벌 이슈와 오늘의 영단어 · 어원 확장.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -327,9 +327,10 @@
     font-size:clamp(16px,1.7vw,20px);font-weight:800;letter-spacing:-0.032em;
     word-break:keep-all;color:#0C0A09;
   }
-  .vocab-note{margin:0;font-size:13px;line-height:1.6;color:#3F3A35;letter-spacing:-0.005em;text-align:right}
+  .vocab-note{margin:0;font-size:13px;line-height:1.6;color:#3F3A35;letter-spacing:-0.005em;text-align:right;word-break:keep-all;overflow-wrap:break-word}
   .vocab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .vcard{padding:clamp(12px,1.6vw,18px) clamp(12px,1.6vw,20px) 0 0;min-width:0}
+  /* 카드를 세로 플렉스로 두어 3열일 때도 '확장 단어' 줄이 카드 아래쪽에 나란히 정렬되게 한다. */
+  .vcard{display:flex;flex-direction:column;padding:clamp(12px,1.6vw,18px) clamp(12px,1.6vw,20px) 0 0;min-width:0}
   .vcard + .vcard{border-left:1px solid var(--rule-soft);padding-left:clamp(12px,1.6vw,20px);padding-right:0}
   .vcard-no{
     margin:0 0 8px;font-size:12.5px;font-weight:800;letter-spacing:.12em;color:#3F3A35;
@@ -341,29 +342,39 @@
   }
   .vword{min-width:0;word-break:break-word}
   .vword-en{font-size:clamp(18px,1.9vw,23px);font-weight:800;letter-spacing:-0.035em;line-height:1.2;color:#0C0A09}
-  .vword-de{font-size:clamp(15px,1.55vw,18px);font-weight:600;letter-spacing:-0.02em;line-height:1.25;color:var(--ink-soft)}
-  .vpron{
-    display:inline-block;margin-left:6px;
-    font-size:13px;font-weight:500;letter-spacing:0;color:#3F3A35;
-  }
+  /* 얇고 작은 IPA 발음기호. inline-block + nowrap이라 줄이 좁으면 발음기호 전체가
+     아래 줄로 통째로 내려가고, '/'만 홀로 남거나 'Explosive /' 뒤에서 끊기지 않는다. */
   .vpron-en{
     display:inline-block;margin-left:7px;max-width:100%;
     font-size:12.5px;font-weight:300;letter-spacing:0;line-height:1.4;color:#5C554E;
-    vertical-align:baseline;white-space:normal;overflow-wrap:anywhere;
+    vertical-align:baseline;white-space:nowrap;
   }
   .vword-ko{
     display:inline-block;
     font-size:clamp(13.5px,1.3vw,15.5px);font-weight:700;letter-spacing:-0.015em;line-height:1.4;
-    color:var(--accent);
+    color:var(--accent);word-break:keep-all;overflow-wrap:break-word;
   }
   .vtip{
-    margin:11px 0 0;padding-top:10px;
+    margin:11px 0 11px;padding-top:10px;
     border-top:1px dotted var(--rule-soft);
-    font-size:calc(13.5px * var(--body-scale));line-height:calc(1.44 + var(--body-scale) * .26);letter-spacing:-0.005em;color:#2B2620;word-break:keep-all;
+    font-size:calc(13.5px * var(--body-scale));line-height:calc(1.44 + var(--body-scale) * .26);letter-spacing:-0.005em;color:#2B2620;word-break:keep-all;overflow-wrap:break-word;
   }
+  /* 확장 단어: 같은 단어·어근에서 파생된 단어를 작은 칩으로 나열한다. */
+  .vfamily{margin:auto 0 0;padding-top:10px;border-top:1px dotted var(--rule-soft)}
+  .vfamily-label{margin:0 0 7px;font-size:12px;font-weight:800;letter-spacing:.12em;color:#3F3A35}
+  .vfamily-list{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+  .vfamily-list li{
+    display:inline-flex;align-items:baseline;gap:6px;min-width:0;max-width:100%;
+    padding:3px 9px 3px 8px;
+    border:1px solid var(--rule-soft);background:rgba(250,247,240,.72);
+    font-size:calc(12.5px * var(--body-scale));line-height:calc(1.36 + var(--body-scale) * .22);
+    letter-spacing:-0.005em;
+  }
+  .vf-word{font-weight:800;letter-spacing:-0.015em;color:#0C0A09;overflow-wrap:anywhere}
+  .vf-ko{font-weight:500;color:#3F3A35;word-break:keep-all;overflow-wrap:break-word}
   .vocab-foot{
     margin:clamp(12px,1.6vw,16px) 0 0;
-    font-size:12.5px;letter-spacing:.01em;color:#3F3A35;
+    font-size:12.5px;letter-spacing:.01em;color:#3F3A35;word-break:keep-all;
   }
 
   /* ---------- footer ---------- */
@@ -1019,7 +1030,7 @@
     var html = '<section class="vocab" aria-labelledby="vocab-title">';
     html += '<div class="vocab-head"><div>';
     html += '<p class="vocab-kicker">' + esc(v.kicker || "Daily Vocab") + "</p>";
-    html += '<h2 class="vocab-title" id="vocab-title">' + esc(v.title || "오늘의 영·독·한 캐주얼 단어") + "</h2>";
+    html += '<h2 class="vocab-title" id="vocab-title">' + esc(v.title || "오늘의 영단어 · 어원 확장") + "</h2>";
     html += "</div>";
     if (v.note) html += '<p class="vocab-note">' + esc(v.note) + "</p>";
     html += "</div>";
@@ -1029,10 +1040,22 @@
       html += '<p class="vcard-no">' + pad2(i + 1) + " / " + pad2(v.words.length) + "</p>";
       html += '<p class="vrow"><span class="vlang">EN</span><span class="vword vword-en">' + esc(w.en) +
         (w.enPron ? '<span class="vpron vpron-en">' + esc(w.enPron) + "</span>" : "") + "</span></p>";
-      html += '<p class="vrow"><span class="vlang">DE</span><span class="vword vword-de">' + esc(w.de) +
-        (w.dePron ? '<span class="vpron">' + esc(w.dePron) + "</span>" : "") + "</span></p>";
       html += '<p class="vrow"><span class="vlang">KO</span><span class="vword vword-ko">' + esc(w.ko) + "</span></p>";
       if (w.tip) html += '<p class="vtip">' + esc(w.tip) + "</p>";
+      if (Object.prototype.toString.call(w.family) === "[object Array]" && w.family.length) {
+        html += '<div class="vfamily">';
+        html += '<p class="vfamily-label">확장 단어</p>';
+        html += '<ul class="vfamily-list">';
+        w.family.forEach(function (f) {
+          var fw = "", fk = "";
+          if (f && typeof f === "object") { fw = f.word || ""; fk = f.ko || ""; }
+          else if (f) { fw = String(f); }
+          if (!fw) return;
+          html += '<li><span class="vf-word">' + esc(fw) + "</span>" +
+            (fk ? '<span class="vf-ko">' + esc(fk) + "</span>" : "") + "</li>";
+        });
+        html += "</ul></div>";
+      }
       html += "</article>";
     });
     html += "</div>";
