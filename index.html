@@ -384,7 +384,7 @@
   .archive-group{min-width:0}
   .archive-group + .archive-group{padding-top:clamp(12px,1.6vw,16px);border-top:1px solid var(--rule-soft)}
   .archive-group[hidden]{display:none}
-  .archive-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0}
+  .archive-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0;word-break:keep-all}
   .foot-title{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#3F3A35;margin:0}
   .foot-title-sub{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#3F3A35}
   .archive-group--soul .foot-title{color:var(--accent)}
@@ -416,10 +416,10 @@
   .chip--soul:hover .chip-no,.chip--soul:hover .chip-date,
   .chip--soul[aria-current="true"] .chip-no,.chip--soul[aria-current="true"] .chip-date{color:#FFF8EC}
   .chip--soul:hover .chip-badge,.chip--soul[aria-current="true"] .chip-badge{background:#FFF8EC;color:var(--accent)}
-  .foot-note{margin:18px 0 0;font-size:13px;line-height:1.7;color:#3F3A35;letter-spacing:-0.005em}
   .foot-brand{
     margin:16px 0 0;padding-top:12px;border-top:1px solid var(--rule-soft);
     font-weight:700;font-size:12.5px;letter-spacing:.16em;color:#3F3A35;text-transform:uppercase;
+    word-break:keep-all;overflow-wrap:break-word;
   }
   .loading{padding:60px 0;text-align:center;color:#3F3A35;font-size:14px;letter-spacing:.02em}
   .loading strong{display:block;font-weight:800;font-size:14px;letter-spacing:-0.02em;color:var(--ink);margin-bottom:8px}
@@ -655,17 +655,16 @@
     <footer class="foot">
       <div class="archive">
         <section class="archive-group archive-group--dispatch" id="archive-dispatch" aria-labelledby="archive-dispatch-title">
-          <h2 class="archive-head"><span class="foot-title" id="archive-dispatch-title">글로벌 디스패치</span><span class="foot-title-sub">일간</span></h2>
+          <h2 class="archive-head"><span class="foot-title" id="archive-dispatch-title">글로벌 디스패치</span><span class="foot-title-sub">월~금</span></h2>
           <ul class="chips" id="chips-dispatch"></ul>
         </section>
         <!-- SUNDAY SOUL 구역: 다음 호부터 표지 가판대로 키울 수 있게 별도 섹션으로 둔다. -->
         <section class="archive-group archive-group--soul" id="archive-soul" aria-labelledby="archive-soul-title">
-          <h2 class="archive-head"><span class="foot-title" id="archive-soul-title">SUNDAY SOUL</span><span class="foot-title-sub">토요일 별책부록</span></h2>
+          <h2 class="archive-head"><span class="foot-title" id="archive-soul-title">SUNDAY SOUL</span><span class="foot-title-sub">토요일 주간</span></h2>
           <ul class="chips" id="chips-soul"></ul>
         </section>
       </div>
-      <p class="foot-note" id="foot-note">매일 아침 한 호씩, 이 자리에 쌓입니다.</p>
-      <p class="foot-brand">The Global Dispatch · 글로벌 시장 · 이슈 아카이브</p>
+      <p class="foot-brand" id="foot-brand">THE GLOBAL DISPATCH · 미국 주식 · 글로벌 시장 (월~금)</p>
     </footer>
   </div>
 </div>
@@ -1074,6 +1073,8 @@
     var wordmarkEl = document.querySelector(".mast .wordmark");
     if (eyebrowEl) eyebrowEl.textContent = soul ? (issue.eyebrow || "주말 별책부록 · 매주 토요일 아침") : MAST.eyebrow;
     if (wordmarkEl) wordmarkEl.innerHTML = soul ? '<span class="w1">SUNDAY</span> <span class="w2">SOUL</span>' : MAST.wordmark;
+    var footBrandEl = $("foot-brand");
+    if (footBrandEl) footBrandEl.textContent = soul ? "SUNDAY SOUL · 토요일 주간 발행" : "THE GLOBAL DISPATCH · 미국 주식 · 글로벌 시장 (월~금)";
     var themeEl = document.querySelector('meta[name="theme-color"]');
     if (themeEl) themeEl.setAttribute("content", soul ? "#F6EDD8" : MAST.theme);
 
@@ -1153,8 +1154,8 @@
       inner + "</button></li>";
   }
 
-  // 하단 아카이브: 글로벌 디스패치(일간 날짜 칩) / SUNDAY SOUL(별책부록 칩) 두 구역으로 나누고
-  // 안내 문구는 두 시리즈의 보관 호수를 동적으로 집계한다.
+  // 하단 아카이브: 글로벌 디스패치(일간 날짜 칩) / SUNDAY SOUL(별책부록 칩) 두 구역으로 나눈다.
+  // 보관 호수 카운트 문구는 두지 않는다.
   function renderArchive() {
     var dispatch = [], soul = [];
     INDEX.issues.forEach(function (it) { (isSoulIssue(it) ? soul : dispatch).push(it); });
@@ -1165,10 +1166,6 @@
     Array.prototype.forEach.call(document.querySelectorAll(".archive .chip"), function (b) {
       b.addEventListener("click", function () { openIssue(b.getAttribute("data-id")); });
     });
-    var parts = [];
-    if (dispatch.length) parts.push("일간 글로벌 디스패치 " + dispatch.length + "호");
-    if (soul.length) parts.push("SUNDAY SOUL " + soul.length + "호");
-    $("foot-note").textContent = parts.length ? parts.join(" · ") + " 보관 중" : "매일 아침 한 호씩, 이 자리에 쌓입니다.";
   }
 
   // id가 속한 시리즈의 호수만 최신순으로 <select>에 채운다. id를 못 찾으면 기본 진입호의 시리즈.
