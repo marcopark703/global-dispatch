@@ -242,6 +242,43 @@
     font-size:calc(clamp(18.5px,1.8vw,20.5px) * var(--body-scale));
     line-height:calc(1.48 + var(--body-scale) * .26);font-weight:500;letter-spacing:-0.018em;color:#0F0C0A;
   }
+
+  /* ---------- 브리핑 구조(번호 소제목 1·2·3 + '그래서 결론은요?' 마무리) ---------- */
+  /* 새 구조가 들어온 기사에만 .has-sections가 붙는다. 예전 호는 기존 문단 그대로 그린다. */
+  .has-sections p{margin:0 0 .8em}
+  .has-sections p:last-child{margin-bottom:0}
+  .has-sections .body-intro{font-weight:600;color:#0F0C0A}
+  .body-sec{margin-top:clamp(18px,2.4vw,26px)}
+  .sec-head{
+    display:flex;align-items:baseline;gap:9px;margin:0 0 10px;padding-top:12px;
+    border-top:1px solid var(--rule-soft);
+    font-size:1.04em;font-weight:800;line-height:1.36;letter-spacing:-.025em;
+    color:#0C0A09;word-break:keep-all;text-wrap:balance;
+  }
+  .sec-no{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    min-width:1.55em;height:1.55em;padding:0 .4em;margin-right:2px;
+    background:var(--accent);color:var(--paper);
+    font-size:.74em;font-weight:800;letter-spacing:0;line-height:1;
+  }
+  .lead-body p.body-intro{
+    font-size:calc(clamp(18.5px,1.8vw,20.5px) * var(--body-scale));
+    line-height:calc(1.48 + var(--body-scale) * .26);font-weight:600;letter-spacing:-0.018em;color:#0F0C0A;
+  }
+  .body-takeaway{
+    margin:clamp(18px,2.4vw,26px) 0 0;padding:14px 16px 15px;
+    background:var(--paper-deep);border:1px solid var(--rule-soft);border-left:4px solid var(--accent);
+  }
+  .body-takeaway p{margin:0 0 .55em}
+  .body-takeaway p:last-child{margin-bottom:0}
+  .body-takeaway .takeaway-label,
+  .lead-body p.takeaway-label{
+    margin:0 0 7px;font-size:13px;font-weight:800;line-height:1.4;letter-spacing:.06em;color:var(--accent);
+  }
+  .body-takeaway .takeaway-text{font-weight:600;color:#0C0A09}
+  @media (min-width:1001px){
+    .lead-body.has-sections{column-count:1;column-rule:0;max-width:760px;margin:0 auto}
+  }
   .endmark{margin:clamp(18px,2.2vw,26px) 0 0;text-align:center;color:var(--rule-soft);font-size:12px;letter-spacing:.5em}
 
   /* ---------- stories (1 lead + 2~4 in two columns) ---------- */
@@ -839,10 +876,61 @@
     });
   }
 
+  var SEC_RE = /^([1-9]\d?)\.\s+(.+)$/;
+  var CONC_RE = /^그래서 결론은요\?*\s*(.*)$/;
+
+  // body 배열에 '1. 소제목'이나 '그래서 결론은요?'가 있으면 새 브리핑 구조로 본다.
+  function isStructuredBody(paras) {
+    if (Object.prototype.toString.call(paras) !== "[object Array]") return false;
+    for (var i = 0; i < paras.length; i++) {
+      var t = String(paras[i] || "").trim();
+      if (SEC_RE.test(t) || CONC_RE.test(t)) return true;
+    }
+    return false;
+  }
+
+  // body 배열 → HTML. 예전 호(일반 문단만)는 <p> 목록 그대로,
+  // 새 구조는 번호 소제목(.body-sec)과 '그래서 결론은요?' 마무리 상자(.body-takeaway)로 나눈다.
+  function bodyInnerHTML(paras) {
+    paras = paras || [];
+    if (!isStructuredBody(paras)) {
+      return { structured: false, html: paras.map(function (p) {
+        return "<p>" + esc(p) + "</p>";
+      }).join("") };
+    }
+    var out = "", secOpen = false, takeOpen = false;
+    paras.forEach(function (raw) {
+      var t = String(raw == null ? "" : raw).trim();
+      if (!t) return;
+      var m = SEC_RE.exec(t);
+      if (m) {
+        if (secOpen) { out += "</section>"; secOpen = false; }
+        if (takeOpen) { out += "</div>"; takeOpen = false; }
+        out += '<section class="body-sec"><h4 class="sec-head"><span class="sec-no">' + esc(m[1]) +
+          "</span>" + esc(m[2]) + "</h4>";
+        secOpen = true;
+        return;
+      }
+      var c = CONC_RE.exec(t);
+      if (c) {
+        if (secOpen) { out += "</section>"; secOpen = false; }
+        if (!takeOpen) { out += '<div class="body-takeaway">'; takeOpen = true; }
+        out += '<p class="takeaway-label">그래서 결론은요?</p>';
+        if (c[1]) out += '<p class="takeaway-text">' + esc(c[1]) + "</p>";
+        return;
+      }
+      if (takeOpen) out += '<p class="takeaway-text">' + esc(t) + "</p>";
+      else if (secOpen) out += "<p>" + esc(t) + "</p>";
+      else out += '<p class="body-intro">' + esc(t) + "</p>";
+    });
+    if (secOpen) out += "</section>";
+    if (takeOpen) out += "</div>";
+    return { structured: true, html: out };
+  }
+
   function bodyHTML(art) {
-    return '<div class="body">' + (art.body || []).map(function (p) {
-      return "<p>" + esc(p) + "</p>";
-    }).join("") + "</div>";
+    var b = bodyInnerHTML(art.body);
+    return '<div class="body' + (b.structured ? " has-sections" : "") + '">' + b.html + "</div>";
   }
 
   // 출처 링크 + 기준 시각 메타 바. sourceUrl(대표)과 sourceLinks(추가)를 모두 링크로 그린다.
@@ -1104,9 +1192,8 @@
     html += kickerHTML(lead.kicker || "리드", lead.no || "01");
     html += '<h2 class="lead-title">' + (soul ? titleMarkHTML(lead.title, lead.mark) : esc(lead.title)) + "</h2>";
     html += figureHTML(lead, "lead-fig");
-    html += '<div class="lead-body">' + (lead.body || []).map(function (p) {
-      return "<p>" + esc(p) + "</p>";
-    }).join("") + "</div>";
+    var leadBody = bodyInnerHTML(lead.body);
+    html += '<div class="lead-body' + (leadBody.structured ? " has-sections" : "") + '">' + leadBody.html + "</div>";
     html += sourceHTML(lead);
     html += '<p class="endmark" aria-hidden="true">◆ ◆ ◆</p>';
     html += "</article>";
