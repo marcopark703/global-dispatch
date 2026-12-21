@@ -2,15 +2,26 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>
+/* 옛 SUNDAY SOUL 공유 링크(#...-soul)는 독립 저장소(sunday-soul)로 즉시 넘긴다. */
+(function(){var h=location.hash||"";if(/^#\/?.*-soul(?:$|[?#])/.test(h)){location.replace("https://marcopark703.github.io/sunday-soul/"+h);}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light">
 <title>THE GLOBAL DISPATCH — 글로벌 디스패치</title>
 <meta name="description" content="매일 아침 글로벌 시장과 화제를 쉽게 풀어 주는 오늘의 글로벌 이슈와 오늘의 영단어 · 어원 확장.">
 <meta name="theme-color" content="#FAF7F0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THE GLOBAL DISPATCH · 글로벌 디스패치">
 <meta property="og:title" content="THE GLOBAL DISPATCH — 글로벌 디스패치">
 <meta property="og:description" content="매일 아침 글로벌 시장과 화제를 쉽게 풀어 주는 오늘의 글로벌 이슈와 오늘의 영단어 · 어원 확장.">
-<meta property="og:type" content="website">
+<meta property="og:url" content="https://marcopark703.github.io/global-dispatch/">
+<meta property="og:image" content="https://marcopark703.github.io/global-dispatch/assets/2026-12-21-lead-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="THE GLOBAL DISPATCH — 글로벌 디스패치">
+<meta name="twitter:description" content="매일 아침 글로벌 시장과 화제를 쉽게 풀어 주는 오늘의 글로벌 이슈와 오늘의 영단어 · 어원 확장.">
+<meta name="twitter:image" content="https://marcopark703.github.io/global-dispatch/assets/2026-12-21-lead-poster.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -388,6 +399,10 @@
   .foot-title{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#3F3A35;margin:0}
   .foot-title-sub{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#3F3A35}
   .archive-group--soul .foot-title{color:var(--accent)}
+  /* SUNDAY SOUL은 독립 저장소로 분리 — 하단 아카이브에는 가벼운 외부 링크 한 줄만 둔다. */
+  .archive-soul-link{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  .archive-soul-link a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(138,28,28,.45);padding-bottom:1px}
+  .archive-soul-link a:hover{color:var(--ink);border-bottom-color:var(--ink)}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
   .chip{
     appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
@@ -658,11 +673,8 @@
           <h2 class="archive-head"><span class="foot-title" id="archive-dispatch-title">글로벌 디스패치</span><span class="foot-title-sub">월~금</span></h2>
           <ul class="chips" id="chips-dispatch"></ul>
         </section>
-        <!-- SUNDAY SOUL 구역: 다음 호부터 표지 가판대로 키울 수 있게 별도 섹션으로 둔다. -->
-        <section class="archive-group archive-group--soul" id="archive-soul" aria-labelledby="archive-soul-title">
-          <h2 class="archive-head"><span class="foot-title" id="archive-soul-title">SUNDAY SOUL</span><span class="foot-title-sub">토요일 주간</span></h2>
-          <ul class="chips" id="chips-soul"></ul>
-        </section>
+        <!-- SUNDAY SOUL은 독립 저장소(marcopark703/sunday-soul)로 분리 — 외부 링크 한 줄만 둔다. -->
+        <p class="archive-soul-link"><a href="https://marcopark703.github.io/sunday-soul/">SUNDAY SOUL →</a></p>
       </div>
       <p class="foot-brand" id="foot-brand">THE GLOBAL DISPATCH · 미국 주식 · 글로벌 시장</p>
     </footer>
@@ -1154,15 +1166,9 @@
       inner + "</button></li>";
   }
 
-  // 하단 아카이브: 글로벌 디스패치(일간 날짜 칩) / SUNDAY SOUL(별책부록 칩) 두 구역으로 나눈다.
-  // 보관 호수 카운트 문구는 두지 않는다.
+  // 하단 아카이브: 글로벌 디스패치(일간 날짜 칩)만 쌓는다. 보관 호수 카운트 문구는 두지 않는다.
   function renderArchive() {
-    var dispatch = [], soul = [];
-    INDEX.issues.forEach(function (it) { (isSoulIssue(it) ? soul : dispatch).push(it); });
-    $("chips-dispatch").innerHTML = dispatch.map(chipHTML).join("");
-    $("chips-soul").innerHTML = soul.map(chipHTML).join("");
-    $("archive-dispatch").hidden = !dispatch.length;
-    $("archive-soul").hidden = !soul.length;
+    $("chips-dispatch").innerHTML = INDEX.issues.map(chipHTML).join("");
     Array.prototype.forEach.call(document.querySelectorAll(".archive .chip"), function (b) {
       b.addEventListener("click", function () { openIssue(b.getAttribute("data-id")); });
     });
