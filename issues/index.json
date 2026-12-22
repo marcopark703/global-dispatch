@@ -1,6 +1,21 @@
 {
-  "generated": "2026-12-22",
+  "generated": "2026-12-23",
   "issues": [
+    {
+      "id": "2026-12-23",
+      "issueNo": 6,
+      "type": "dispatch",
+      "date": "2026-12-23",
+      "dateKo": "2026년 12월 23일 수요일",
+      "dateEn": "DEC 23, 2026",
+      "label": "2026.12.23 (수)",
+      "lead": "엔비디아 신용등급이 처음으로 깎였어요… S&P가 본 진짜 불안",
+      "vocab": [
+        "Downgrade",
+        "Bottleneck",
+        "Copium"
+      ]
+    },
     {
       "id": "2026-12-22",
       "issueNo": 5,

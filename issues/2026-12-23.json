@@ -1,0 +1,278 @@
+{
+  "id": "2026-12-23",
+  "issueNo": 6,
+  "date": "2026-12-23",
+  "dateKo": "2026년 12월 23일 수요일",
+  "dateEn": "DEC 23, 2026",
+  "volume": "VOL. 1 · NO. 6",
+  "price": "$2.50 · DAILY EDITION",
+  "tagline": "오늘의 글로벌 이슈",
+  "lead": {
+    "no": "01",
+    "kicker": "리드",
+    "title": "엔비디아 신용등급이 처음으로 깎였어요… S&P가 본 진짜 불안",
+    "image": "assets/2026-12-23-lead.jpg",
+    "video": "assets/2026-12-23-lead.mp4",
+    "poster": "assets/2026-12-23-lead-poster.jpg",
+    "alt": "차분한 코발트와 크림 종이 배경 중앙에 AI 반도체 칩, 붉은 AA- 하향 도장, 짙은 파랑과 금색 AA- CUT 글자 조각이 차례로 툭툭 교체되며 흔들리는 6초 스톱모션 콜라주",
+    "caption": "S&P, 엔비디아 등급 AA- 하향… 주가 4.6% 하락.",
+    "body": [
+      "미국 신용평가사 S&P가 22일 엔비디아의 신용등급을 한 단계 내렸어요. 'AA'에서 'AA-'로 내려가면서 전망도 '부정적'으로 달았죠.",
+      "그 여파로 엔비디아 주가는 4.6% 빠졌고, 나스닥도 나흘 연속 오름세를 멈췄어요.",
+      "1. 돈이 부족해서가 아니에요",
+      "엔비디아의 돈벌이와 기술력은 여전히 튼튼하거든요. 그런데 왜 등급을 깎았을까요?",
+      "S&P가 문제 삼은 건 '내부 관리와 감시'예요. 경영진 관련 의혹과 수출 규정 위반 조사가 이어지면서, 위에서 제대로 관리가 안 됐다고 본 거죠.",
+      "2. '돈 빌리는 값'이 오를 수 있어요",
+      "AA-는 여전히 아주 높은 안전 등급이에요. 당장 회사가 흔들리는 건 아니거든요.",
+      "다만 전망이 '부정적'이라 한 번 더 깎이면 이야기가 달라져요. 엔비디아가 나중에 돈을 빌릴 때 이자가 비싸지고, 엔비디아 자금을 기대는 파트너사들까지 부담이 커질 수 있거든요.",
+      "3. 월가는 '지나친 반응'과 '조심'으로 갈렸어요",
+      "유명 애널리스트 댄 아이브스는 '월가가 과민하게 반응한 정도'라고 선을 그었어요. 반대로 '당분간은 악재 뉴스가 계속 나올 수 있어 위쪽이 막혀 있다'는 신중론도 만만치 않고요.",
+      "엑스에서도 '중국이 이미 최신 칩을 갖고 있다는데 이제 와서?' 같은 냉소와 반등 기대가 맞붙었어요.",
+      "그래서 결론은요?",
+      "이번 강등은 실적 붕괴가 아니라 '신뢰와 관리'에 대한 경고장이에요. 조사 결과가 나올 때까지는 엔비디아의 반등 속도가 더딜 수 있으니, 서둘러 몰아 사기엔 조심스러운 구간이에요."
+    ],
+    "asOf": "2026-12-23 06:55 KST 기준",
+    "sourceLabel": "S&P Global · Reuters · CNBC",
+    "sourceUrl": "https://spratings.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3679945",
+    "sourceLinks": [
+      {
+        "label": "S&P Global Ratings · 엔비디아 AA→AA- 하향 공식 보고서",
+        "url": "https://spratings.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3679945"
+      },
+      {
+        "label": "CNBC · 신용등급 강등 및 CDS 스프레드 확대",
+        "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html"
+      },
+      {
+        "label": "Reuters/Yahoo Finance · 뉴욕증시 4거래일 랠리 종료",
+        "url": "https://finance.yahoo.com/technology/ai/articles/p-500-nasdaq-futures-slip-101249536.html"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "kicker": "에너지 · AI 전력",
+      "title": "아마존이 원전 1곳 전력을 20년 통째로 잡았어요… 칩보다 전기가 귀해요",
+      "image": "assets/2026-12-23-story-nuclear.jpg",
+      "alt": "차분한 크림과 코발트 하프톤 배경 위에 원전 냉각탑 두 기와 서버 랙이 금빛 전력 케이블로 연결된 에디토리얼 콜라주",
+      "caption": "아마존·비스트라 1,872MW 20년 계약… 주가 6.5% 상승.",
+      "body": [
+        "아마존이 펜실베이니아에 있는 비스트라의 원전 전력을 20년 동안 통째로 사기로 했어요. 소형 원전 12기를 새로 짓는 검토에도 돈을 보태고요.",
+        "소식이 나오자 비스트라 주가는 6.5%, 소형 원전 파트너사 엑스에너지는 9.3% 뛰었어요.",
+        "1. 이제 병목은 '칩'이 아니라 '전기'예요",
+        "미국 동부 전력망 운영사 PJM이 '새 발전소와 전선이 수요를 못 따라가서 정전 날 수 있다'고 경고했거든요.",
+        "AI 데이터센터가 밤낮없이 전기를 먹어 대니, 빅테크 입장에선 칩을 사 놓고도 전기 콘센트가 모자라는 셈이죠.",
+        "2. 기존 원전 지키고, 새 원전까지 미리 찜했어요",
+        "비버밸리 원전은 50년 넘게 돌아간 곳이에요. 땅과 송전망이 이미 갖춰져 있어서 새로 터를 닦을 필요가 없죠.",
+        "기존 전력 1,872MW를 20년 묶어 두고, 같은 부지에 소형 원전까지 얹겠다는 계산이에요. 데이터센터 냉각 장비 회사도 67억 달러 넘는 몸값에 팔렸더라고요.",
+        "3. 다만 '당장 새 전기'는 아직 아니에요",
+        "기존 원전은 원래 그 지역에 전기를 공급하던 곳이라, 이번 계약만으로 전기가 갑자기 늘진 않거든요.",
+        "소형 원전도 실제 착공과 허가까지는 시간이 꽤 걸려요. 그래도 시장 돈은 일단 발전소 주인과 냉각 설비 쪽으로 확실히 몰리고 있어요.",
+        "그래서 결론은요?",
+      "AI 투자의 중심이 반도체 하나에서 '전기·냉각·전력망'으로 넓어지고 있어요. 당장 돈을 버는 발전 회사와 허가가 필요한 차세대 원전은 속도가 다르니 나눠서 보세요."
+      ],
+      "asOf": "2026-12-23 06:55 KST 기준",
+      "sourceLabel": "Amazon · Vistra 8-K · Power Magazine",
+      "sourceUrl": "https://www.aboutamazon.com/news/sustainability/amazon-renewable-energy-updates",
+      "sourceLinks": [
+        {
+          "label": "Amazon 공식 · 비버밸리 원전 20년 전력 계약 발표",
+          "url": "https://www.aboutamazon.com/news/sustainability/amazon-renewable-energy-updates"
+        },
+        {
+          "label": "Vistra Form 8-K · 아마존·엑스에너지 공시 원문",
+          "url": "https://investor.vistracorp.com/sec-filings/all-sec-filings/content/0001140361-26-048913/ef20088225_8k.htm"
+        },
+        {
+          "label": "X-energy · 960MW 소형 원전 공동개발 발표",
+          "url": "https://x-energy.com/news/x-energy-amazon-vistra-announce-1-gw-advanced-smr-project-in-pennsylvania/"
+        }
+      ]
+    },
+    {
+      "kicker": "빅테크 · AI",
+      "title": "중국 AI는 가격을 7분의 1로 깎고, 메타는 AI끼리 수다 떨게 했어요",
+      "image": "assets/2026-12-23-story-ai-price.jpg",
+      "alt": "차분한 격자 배경 왼쪽에 가위가 그려진 붉은 가격표, 오른쪽에 스마트폰과 서로 맞물린 파랑·노랑 말풍선 두 개가 놓인 에디토리얼 콜라주",
+      "caption": "문샷 AI 가격 1/7 인하… 앤트로픽 7.2% 하락.",
+      "body": [
+        "중국 AI 회사 문샷이 사용료를 7분의 1로 확 깎은 새 모델을 내놨어요. 그날 앤트로픽 주가는 7.2%나 주저앉았죠.",
+        "같은 날 메타는 AI 비서들끼리 직접 연락하게 만드는 새 네트워크를 띄우면서 빅테크 중 가장 잘 버텼어요(+1.3%).",
+        "1. 중국발 '가격 파괴'가 또 터졌어요",
+        "문샷의 새 모델 '키미 K3.2 플래시'는 직전 모델보다 입력값이 약 7분의 1, 출력값이 8분의 1 수준이에요.",
+        "게다가 화웨이 등 중국산 칩에 맞춰 돌린다고 밝혔거든요. '미국 비싼 칩 없이도 이 가격에 된다'는 신호가 AI 몸값에 찬물을 끼얹었죠.",
+        "2. 앤트로픽은 연이틀 찬바람을 맞았어요",
+        "지수 편입 호재가 끝난 데다 가격 경쟁 걱정까지 겹치며 이틀째 크게 밀렸어요.",
+        "상장 후 아직 많이 오른 상태긴 하지만, 다음 달 초 큰 물량이 풀릴 일정까지 앞두고 있어서 투자자들 마음이 급해졌더라고요.",
+        "3. 메타는 'AI끼리의 네트워크'로 방향을 틀었어요",
+        "메타가 공개한 '뮤즈 네트워크'는 내 AI와 친구 AI가 직접 일정을 맞추고 말을 전하게 해 주는 공간이에요.",
+        "사람들이 이미 몰려 있는 플랫폼을 쥐고 있는 게 메타의 무기거든요. 월가에선 'AI를 비싸게 파는 싸움 대신, 빠져나갈 수 없는 연결망을 먼저 깐다'며 좋게 봤어요.",
+        "그래서 결론은요?",
+        "모델 자체 성능 싸움은 가격 인하 경쟁으로 번지고 있어요. 앞으로는 '누가 더 싸게 만드나'보다 '누가 사람과 서비스의 연결망을 쥐고 있나'가 훨씬 중요해질 거예요."
+      ],
+      "asOf": "2026-12-23 06:55 KST 기준",
+      "sourceLabel": "MarketWatch · CNBC · Yahoo Finance",
+      "sourceUrl": "https://www.marketwatch.com/story/china-s-moonshot-ai-launches-cheaper-faster-ai-model-3dc8b903",
+      "sourceLinks": [
+        {
+          "label": "MarketWatch · 문샷 AI 키미 K3.2 플래시 가격 1/7 인하",
+          "url": "https://www.marketwatch.com/story/china-s-moonshot-ai-launches-cheaper-faster-ai-model-3dc8b903"
+        },
+        {
+          "label": "CNBC · 메타 뮤즈 네트워크 출시와 AI 수익화 분석",
+          "url": "https://www.cnbc.com/investingclub/2026/12/22/another-setback-for-nvidia-plus-what-to-make-of-metas-latest-move-in-ai.html"
+        },
+        {
+          "label": "Yahoo Finance · 앤트로픽 나스닥100 입성 이후 연속 하락",
+          "url": "https://finance.yahoo.com/technology/article/anthropic-stock-extends-losses-after-nasdaq-100-debut-despite-flurry-of-product-announcements-140033635.html"
+        }
+      ]
+    },
+    {
+      "kicker": "시장 나침반 · 순환매",
+      "title": "소비자 마음은 뚝 떨어졌는데, 기술주 빼고 9개 업종이 올랐어요",
+      "image": "assets/2026-12-23-story-rotation.jpg",
+      "alt": "금색 나침반 바늘이 반도체 칩에서 붉은 십자, 황금 기름방울, 장바구니 쪽으로 방향을 돌리는 차분한 하프톤 에디토리얼 콜라주",
+      "caption": "소비자신뢰 92.2 급락… 11개 업종 중 9개 상승.",
+      "body": [
+        "12월 미국 소비자신뢰지수가 전달 102.4에서 92.2로 크게 떨어졌어요. 예상치도 한참 밑돌았죠.",
+        "그런데 신기하게도 뉴욕증시에선 기술주만 뚝 빠지고, 나머지 11개 업종 중 9개는 오히려 올랐더라고요.",
+        "1. 물가와 일자리 불안이 다시 고개를 들었어요",
+        "사람들은 여전히 높은 물가와 전쟁 소식, 줄어드는 일자리 전망을 걱정하고 있었어요. 연말 여행 계획도 조금씩 줄였고, 자동차나 집을 살 생각도 식었거든요.",
+        "여기에 유가가 다시 3% 넘게 뛰면서 '금리를 더 오래 높게 유지할지도 모른다'는 부담까지 얹혔죠.",
+        "2. 돈이 기술주에서 다른 곳으로 옮겨 갔어요",
+        "S&P500 지수는 0.4% 내려갔지만, 속을 들여다보면 오른 종목이 꽤 많았어요. 덩치 큰 반도체 몇 곳이 지수를 아래로 끌어내렸을 뿐이거든요.",
+        "에너지, 필수소비재, 헬스케어 쪽으로 돈이 이동했어요. 특히 제약사 길리어드는 혈액암 치료제 승인 소식에 3.8% 뛰었죠.",
+        "3. 엑스에선 '지수 하나에 쏠린 위험' 이야기가 나왔어요",
+        "올해 중소형주 지수(러셀 2000)가 S&P500 수익률을 앞질렀다는 글이 화제가 됐어요. '빅테크 몇 개에 지수를 다 맡기는 게 정말 중립일까?'라는 반응이었죠.",
+        "오늘 밤 나올 물가 지표(PCE)가 내년 금리 방향의 다음 시험대예요.",
+        "그래서 결론은요?",
+        "시장이 무너지는 게 아니라 '쏠렸던 돈이 흩어지는 중'이에요. 기술주만 보고 계좌를 재단하기보다 에너지·생활필수·헬스케어처럼 숨 고를 자리를 섞어 두는 흐름이 강해지고 있어요."
+      ],
+      "asOf": "2026-12-23 06:55 KST 기준",
+      "sourceLabel": "The Conference Board · Reuters · MarketWatch",
+      "sourceUrl": "https://www.conference-board.org/topics/consumer-confidence/",
+      "sourceLinks": [
+        {
+          "label": "The Conference Board · 2026년 12월 소비자신뢰지수 공식 발표",
+          "url": "https://www.conference-board.org/topics/consumer-confidence/"
+        },
+        {
+          "label": "MarketWatch · 유가 3.3% 급등 및 뉴욕증시 마감 시황",
+          "url": "https://www.marketwatch.com/story/u-s-stocks-fall-as-ai-war-worries-return-34cc8b86"
+        },
+        {
+          "label": "Reuters/LiveMint · 10년물 국채금리 5.01%·소비자신뢰·1월 금리 전망",
+          "url": "https://www.livemint.com/market/us-yields-subdued-as-oil-climb-offsets-drop-in-stocks-11797968560014.html"
+        }
+      ]
+    },
+    {
+      "kicker": "폴리마켓 · 화제의 판돈",
+      "title": "'어벤져스: 둠스데이' 흥행 역전 베팅… 하루 만에 37%→63%",
+      "image": "assets/2026-12-23-story-movie.jpg",
+      "alt": "짙은 코발트 배경 위 종이 조각에 빨강·파랑·노랑 영화 티켓 세 장, 클래식 매표소, 금색 슬레이트가 놓인 에디토리얼 콜라주",
+      "caption": "둠스데이 2026 최고 오프닝 확률 63%로 급등.",
+      "body": [
+        "주식판만 뜨거운 게 아니에요. 예측시장 폴리마켓에선 '올해 최고 오프닝 주간 영화가 뭘까?'를 두고 하루 만에 판이 뒤집혔어요.",
+        "'어벤져스: 둠스데이' 확률이 37%에서 63%로 뛰고, '스파이더맨: 브랜드 뉴 데이'는 67%에서 38%로 미끄러졌죠.",
+        "1. 평론가 혹평에도 관객은 몰렸어요",
+        "영화 리뷰는 썩 좋지 않았거든요. 그런데 막상 뚜껑을 열어 보니 첫 주말에만 북미에서 역대 최고치인 3억 6,500만 달러를 쓸어 담았죠.",
+        "월요일 성적까지 더하니 4일 만에 스파이더맨을 살짝 앞섰어요.",
+        "2. 남은 건 크리스마스 주간 사흘이에요",
+        "베팅판의 기준은 '첫 주말'이 아니라 '첫 7일(목요일 마감)'이에요. 스파이더맨 기록을 깨려면 화~목 사흘 동안 약 9,700만 달러만 더 벌면 되거든요.",
+        "학교가 쉬는 크리스마스 연휴 대목이라 트레이더들이 '충분히 넘는다' 쪽으로 확 쏠린 거죠. 누적 거래대금도 82만 달러를 넘겼어요.",
+        "3. 그런데 왜 아직 100%가 아닐까요?",
+        "이유는 딱 두 가지예요. 리뷰가 나빠서 주중 관객이 예상보다 빨리 빠질까 봐, 그리고 집계 사이트가 '첫 주'를 어떤 기준으로 자르느냐에 대한 걱정 때문이에요.",
+        "반면 '올해 전체 최고 흥행작' 마켓에선 여전히 스파이더맨이 99%로 압도적이에요. 첫 주 기록만 뺏기고 한 해 1등은 지킨다는 계산이죠.",
+        "그래서 결론은요?",
+        "예측시장에선 '사람들의 호불호'보다 '규칙과 숫자'가 돈을 움직여요. 혹평이 쏟아져도 크리스마스 연휴 달력 하나가 확률을 두 배 가까이 뒤집어 버렸죠."
+      ],
+      "asOf": "2026-12-23 06:55 KST 기준",
+      "sourceLabel": "Polymarket · RG.org · The Probable Times",
+      "sourceUrl": "https://rg.org/news/prediction-markets/polymarket-daily-doomsday-opening-week-serbia-pm-nba-december-22-2026",
+      "sourceLinks": [
+        {
+          "label": "RG.org · 둠스데이 vs 스파이더맨 24시간 확률 역전 정리",
+          "url": "https://rg.org/news/prediction-markets/polymarket-daily-doomsday-opening-week-serbia-pm-nba-december-22-2026"
+        },
+        {
+          "label": "The Probable Times · 12월 22일 폴리마켓 주요 변동",
+          "url": "https://probabletimes.com/"
+        },
+        {
+          "label": "PolyOdds AI · 정산 규칙 및 첫 주 기준 주의점",
+          "url": "https://www.polyoddsai.com/blog/will-avengers-doomsday-have-the-best-domestic-opening-week-in-2026"
+        }
+      ]
+    }
+  ],
+  "vocab": {
+    "kicker": "Daily Vocab",
+    "title": "오늘의 영단어 · 어원 확장 — 기사 연계 2 + 슬랭 1",
+    "note": "오늘 기사에서 뽑은 단어 둘과 친구끼리 쓰는 슬랭 하나. 어원과 확장 단어로 묶어 익혀요.",
+    "words": [
+      {
+        "en": "Downgrade",
+        "enPron": "/ˈdaʊn.ɡreɪd/",
+        "ko": "등급을 내리다, 하향 조정하다",
+        "tip": "1면 엔비디아 기사에 나온 핵심 단어예요. down(아래로) + grade(등급·단계) — '등급을 한 칸 아래로 내린다'는 뜻 그대로 신용등급이나 투자 의견을 깎을 때 써요.",
+        "family": [
+          {
+            "word": "upgrade",
+            "ko": "등급을 올리다, 개선하다"
+          },
+          {
+            "word": "gradual",
+            "ko": "점진적인"
+          },
+          {
+            "word": "graduate",
+            "ko": "졸업하다(단계를 마치다)"
+          }
+        ]
+      },
+      {
+        "en": "Bottleneck",
+        "enPron": "/ˈbɑː.təl.nek/",
+        "ko": "병목, 흐름을 막는 지점",
+        "tip": "2면 아마존 원전 기사에 딱 맞는 단어예요. bottle(병) + neck(목) — 넓은 병 안에 든 물이 좁은 병목 때문에 천천히 나오듯, AI 성장을 가로막는 전력망·송전망 같은 제약 구간을 말해요.",
+        "family": [
+          {
+            "word": "gridlock",
+            "ko": "교착 상태, 전면 마비"
+          },
+          {
+            "word": "constraint",
+            "ko": "제약, 한계"
+          },
+          {
+            "word": "chokepoint",
+            "ko": "핵심 관문·통로"
+          }
+        ]
+      },
+      {
+        "en": "Copium",
+        "enPron": "/ˈkoʊ.pi.əm/",
+        "ko": "억지 위안, 정신 승리",
+        "tip": "오늘의 투자 슬랭! cope(버티다·대처하다) + opium(아편)을 합친 말이에요. 주식이 뚝 빠졌는데 '어차피 장기 투자야'라며 스스로 마음을 달랠 때 친구끼리 장난스럽게 '그거 코피움 아니야?'라고 써요.",
+        "family": [
+          {
+            "word": "cope",
+            "ko": "버티다, 대처하다"
+          },
+          {
+            "word": "hopium",
+            "ko": "근거 없는 희망 회로"
+          },
+          {
+            "word": "bagholder",
+            "ko": "고점에 물려 버티는 사람"
+          }
+        ]
+      }
+    ],
+    "foot": "내일 아침에 또 세 개. 기사에서 뽑은 단어 둘에 슬랭 하나를 붙여서 갑니다."
+  }
+}
