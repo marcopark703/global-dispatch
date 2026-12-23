@@ -1,6 +1,21 @@
 {
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "issues": [
+    {
+      "id": "2026-12-24",
+      "issueNo": 7,
+      "type": "dispatch",
+      "date": "2026-12-24",
+      "dateKo": "2026년 12월 24일 목요일",
+      "dateEn": "DEC 24, 2026",
+      "label": "2026.12.24 (목)",
+      "lead": "미·중 무역 휴전 6개월 연장… 다우 5만 선 탈환, 엔비디아 4.4% 반등",
+      "vocab": [
+        "Truce",
+        "Lithography",
+        "Hopium"
+      ]
+    },
     {
       "id": "2026-12-23",
       "issueNo": 6,
