@@ -1,0 +1,239 @@
+{
+  "id": "2026-12-25",
+  "issueNo": 8,
+  "date": "2026-12-25",
+  "dateKo": "2026년 12월 25일 금요일",
+  "dateEn": "DEC 25, 2026",
+  "volume": "VOL. 1 · NO. 8",
+  "price": "$2.50 · DAILY EDITION",
+  "tagline": "오늘의 글로벌 이슈",
+  "lead": {
+    "no": "01",
+    "kicker": "리드",
+    "title": "\"문제 많겠지만 서명할게요\"… 트럼프, AI 칩 규제법 거부권 포기",
+    "image": "assets/2026-12-25-lead.jpg",
+    "video": "assets/2026-12-25-lead.mp4",
+    "poster": "assets/2026-12-25-lead-poster.jpg",
+    "alt": "풀블리드 미국 코믹스 화풍의 데이터센터와 백악관 집무실 배경 위로 의사봉과 법안철, AI 칩, NO VETO 글자 조각이 차례로 교체되는 6초 스톱모션 콜라주",
+    "caption": "트럼프, AI 칩 수출규제 법안 서명 예고.",
+    "body": [
+      "트럼프 대통령이 의회를 통과한 대중 AI 칩 수출규제 법안에 거부권을 쓰지 않겠다고 24일 밝혔어요. 전날까지 \"큰 무역전쟁을 부를 수 있다\"고 걱정하던 태도가 하루 만에 바뀐 건데요.",
+      "다우와 S&P 500은 크리스마스이브 조기 마감 장에서 2주 연속 상승으로 마무리했지만, 막판 발언이 나오자 반도체 주식들은 급히 고개를 숙였죠.",
+      "1. 왜 하루 만에 마음을 바꿨을까요?",
+      "하원에서 331 대 0, 만장일치로 통과된 법안이라 거부권을 써도 다시 뒤집힐 가능성이 컸거든요. 이달 초에도 한 차례 거부권이 꺾인 터라, 내년 민주당이 양원을 되찾기 전에 정치적 부담을 키우기 싫었던 거죠.",
+      "2. 당장 시장이 가장 긴장하는 대목은요?",
+      "이 법안은 중국에 최신 블랙웰 칩을 못 팔게 막고, 칩이 딴 데로 새는지 위치 확인 장치까지 달게 해요. 중국 외교부는 곧바로 \"단호한 대응 조치에 나서겠다\"고 경고했고, 희토류 수출을 조일 수 있다는 관측도 나와요.",
+      "3. 지수는 웃었지만 반도체만 찜찜했어요",
+      "24일 뉴욕증시는 다우 50,539(+0.9%), S&P 500 7,431(+0.7%)로 산타 랠리 분위기를 띄웠어요. 하지만 ASML(-1.5%)과 반도체 ETF(SOXX, -0.9%)는 하락 마감했고, 엔비디아도 정규장(+0.7%) 뒤 시간외에서 0.7% 밀렸더라고요. 반대로 희토류 업체 MP머티리얼스는 3.7% 뛰었어요.",
+      "그래서 결론은요?",
+      "아직 실제 서명 날짜는 정해지지 않았어요. 성탄절 휴장 뒤 월요일 장이 열릴 때 중국의 맞대응 발언이 나오는지, 희토류·장비주로 돈이 튀는지 먼저 살펴보는 게 좋아요."
+    ],
+    "asOf": "2026-12-25 06:50 KST 기준",
+    "sourceLabel": "NBC News · AP · Reuters",
+    "sourceUrl": "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312",
+    "sourceLinks": [
+      {
+        "label": "NBC News · 트럼프, 수출규제 법안 거부권 포기 인터뷰",
+        "url": "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312"
+      },
+      {
+        "label": "CBS News · 만장일치 통과 배경과 중국 반발 정리",
+        "url": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/"
+      },
+      {
+        "label": "AP News · 12월 24일 크리스마스이브 뉴욕증시 마감",
+        "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-dcbd87ad2f33878336d558458af1d023"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "kicker": "빅테크 · AI",
+      "title": "스페이스X, 내년 엔비디아 칩을 2,500억 달러어치 산다고?",
+      "image": "assets/2026-12-25-story-spacex.jpg",
+      "alt": "풀블리드 코믹스 화풍의 밤하늘 아래 거대한 우주 로켓과 AI 데이터센터, 황금 반도체 칩을 가득 실은 화물 열차가 들어서는 모습",
+      "caption": "2027년 엔비디아 예상 매출 3분의 1 규모 보도.",
+      "body": [
+        "스페이스X가 2027년 한 해 동안 엔비디아 칩을 무려 2,500억 달러어치 사들일 계획이라는 보도가 나왔어요. 사실이라면 엔비디아 내년 예상 매출의 3분의 1이 한 회사에서 나오는 셈이죠.",
+        "1. 얼마나 큰 숫자냐면요?",
+        "마이크로소프트나 구글이 아닌 스페이스X가 단숨에 최대 고객으로 떠오를 수 있다는 뜻이에요. 이미 AI 데이터센터에 엔비디아 칩을 200만 개 가까이 돌리고 있고, 칩을 빌려 쓸 513억 달러짜리 금융 계약도 공시돼 있거든요.",
+        "2. 마냥 웃을 수만은 없는 이유",
+        "한 손님이 너무 커지면 물량 할인을 요구하기 쉬워지고, 수익성엔 부담이 될 수 있어요. 게다가 두 회사 모두 2,500억 달러 수치를 공식 확인하진 않았고요. 그사이 AMD는 메타·오픈AI 등에 랙 시스템을 깔며 조용히 추격 중이더라고요.",
+        "그래서 결론은요?",
+        "확정 주문이 아니라 언론 보도 단계예요. TSMC와 SK하이닉스 같은 공급망에겐 기분 좋은 소식이지만, 실제 계약과 자금 조달이 따라오는지 차근차근 확인하는 게 안전해요."
+      ],
+      "asOf": "2026-12-25 06:50 KST 기준",
+      "sourceLabel": "TrendForce · DecryptingTech",
+      "sourceUrl": "https://www.trendforce.com/news/2026/12/24/news-spacex-reportedly-emerges-as-nvidias-top-customer-with-250b-in-chip-spending-expected-in-2027/",
+      "sourceLinks": [
+        {
+          "label": "TrendForce · 스페이스X, 2027년 엔비디아 칩 $250B 구매 추진",
+          "url": "https://www.trendforce.com/news/2026/12/24/news-spacex-reportedly-emerges-as-nvidias-top-customer-with-250b-in-chip-spending-expected-in-2027/"
+        },
+        {
+          "label": "DecryptingTech · 아폴로 리스 공시와 고객 집중 리스크 분석",
+          "url": "https://decryptingtech.com/daily-briefing-24-december-2026/"
+        }
+      ]
+    },
+    {
+      "kicker": "반도체 · 파운드리",
+      "title": "TSMC 공장 97% 풀가동… 내년 웨이퍼 값 또 올립니다",
+      "image": "assets/2026-12-25-story-tsmc.jpg",
+      "alt": "풀블리드 코믹스 화풍의 반도체 클린룸에서 로봇 팔들이 빛나는 황금 웨이퍼를 옮기고 벽면에 97% FULL 계기판이 떠 있는 장면",
+      "caption": "2·3·5nm 공정 2027년까지 사실상 매진.",
+      "body": [
+        "AI 칩 주문이 폭주하면서 대만 TSMC의 공장 가동률이 97%까지 치솟았어요. 기계가 쉴 틈이 아예 없어지면서, 내년 웨이퍼 가격을 5~10% 올리기로 했다는 소식이에요.",
+        "1. 늦게 줄 서면 자리도 없어요",
+        "가장 앞선 2나노·3나노·5나노 라인은 2027년까지 사실상 예약이 꽉 찼거든요. 덕분에 TSMC는 급하게 물량을 더 달라는 고객에게 웃돈을 붙일 만큼 확실한 '갑' 위치에 섰죠.",
+        "2. 한국 SK하이닉스도 미국 현장으로 갔어요",
+        "칩 성능이 좋아질수록 메모리도 고객 맞춤형(HBM4E)으로 짜야 하거든요. SK하이닉스가 엔비디아·AMD 코앞인 실리콘밸리에 직접 테스트 데이터센터(1~5MW)를 짓기 시작했다는 보도도 함께 나왔어요.",
+        "그래서 결론은요?",
+        "수출 규제 뉴스로 주가가 출렁여도, 실제 공장 바닥은 여전히 뜨겁다는 증거예요. 가격 인상 소식은 TSMC 마진엔 호재지만, 칩을 사 오는 빅테크의 원가 부담은 조금 더 커질 수 있겠네요."
+      ],
+      "asOf": "2026-12-25 06:50 KST 기준",
+      "sourceLabel": "Wccftech · TrendForce",
+      "sourceUrl": "https://wccftech.com/tsmc-2nm-3nm-5nm-nodes-hit-97-percent-utilization-ai-demand/",
+      "sourceLinks": [
+        {
+          "label": "Wccftech · TSMC 가동률 97%와 2027년 5~10% 가격 인상",
+          "url": "https://wccftech.com/tsmc-2nm-3nm-5nm-nodes-hit-97-percent-utilization-ai-demand/"
+        },
+        {
+          "label": "TrendForce · SK하이닉스 미국 실리콘밸리 테스트베드 구축",
+          "url": "https://www.trendforce.com/news/2026/12/24/news-sk-hynix-reportedly-builds-u-s-testbed-to-validate-memory-with-nvidia-amd-ai-chips-amid-custom-hbm-push/"
+        }
+      ]
+    },
+    {
+      "kicker": "비트코인 · 시장 나침반",
+      "title": "성탄절 105억 달러 옵션 만기 앞두고 비트코인 4.8만 달러 반등",
+      "image": "assets/2026-12-25-story-btc.jpg",
+      "alt": "풀블리드 코믹스 화풍의 눈 내리는 겨울밤 트레이딩 룸 안에서 황금 비트코인 메달과 회중시계, $10.5B EXPIRY 황동 명패가 빛나는 모습",
+      "caption": "BTC 현물 ETF 3일 만에 순유입 전환.",
+      "body": [
+        "크리스마스인 오늘 한국시간 오후 5시, 비트코인과 이더리움 옵션 약 105억 달러(비트코인 92.6억 달러)가 한꺼번에 만기를 맞아요. 그 직전에 비트코인이 3%가량 튀어 오르며 4만 8,500달러 안팎까지 회복했죠.",
+        "1. 오랜만에 자금이 다시 들어왔어요",
+        "23일 미국 현물 비트코인 ETF가 1,980만 달러 순유입을 기록하며 며칠간 이어진 자금 유출을 끊었어요. 블랙록(IBIT)이 홀로 5,870만 달러를 끌어오며 분위기를 살렸거든요.",
+        "2. 그래도 위쪽 뚜껑은 무거워요",
+        "시장 공포지수는 아직 13('극단적 공포')에 머물러 있고, 미국 10년물 국채금리도 5.04%로 높게 버티고 있거든요. 연말 유가(WTI)는 이란 공습 우려가 잦아들며 80달러대로 내려앉았고, 금값은 3,656달러선까지 다시 올랐어요.",
+        "그래서 결론은요?",
+        "성탄절 당일엔 미국 ETF가 쉬어서 거래가 얇아요. 오늘 오후 옵션 만기 직후의 출렁임에 따라가지 말고, 월요일 기관 자금이 다시 들어오는지 확인해도 늦지 않아요."
+      ],
+      "asOf": "2026-12-25 06:50 KST 기준",
+      "sourceLabel": "Capital Street FX · CoinLab · CryptoPulsar",
+      "sourceUrl": "https://www.capitalstreetfx.com/market-analysis/daily-markets-report-24-dec-2026/",
+      "sourceLinks": [
+        {
+          "label": "Capital Street FX · 성탄절 옵션 만기와 금·유가·국채 흐름",
+          "url": "https://www.capitalstreetfx.com/market-analysis/daily-markets-report-24-dec-2026/"
+        },
+        {
+          "label": "CoinLab · 12월 24일 비트코인 ETF 자금 및 금리 정리",
+          "url": "https://coinlab.info/en/"
+        }
+      ]
+    },
+    {
+      "kicker": "예측시장 화제",
+      "title": "올해 최고 AI 모델은? 폴리마켓 1위 오픈AI 84% vs 앤트로픽 9.5%",
+      "image": "assets/2026-12-25-story-poly.jpg",
+      "alt": "풀블리드 코믹스 화풍의 한밤중 브로드웨이 극장 간판에 AI #1 84% 전광판과 1등 단상 위 로봇 실루엣이 빛나는 장면",
+      "caption": "폴리마켓 연말 최고 AI 모델 베팅 현황.",
+      "body": [
+        "전 세계 사람들이 진짜 돈을 걸고 맞히는 예측시장 폴리마켓에서 '2026년 말 최고 AI 모델 1위' 승부가 거의 기울었어요. 오픈AI가 84.1%를 독주하는 사이, 앤트로픽은 하루 만에 7.5%포인트 급락해 9.5%까지 주저앉았거든요.",
+        "1. 같은 판 위에서 오르내리는 연말 화제들",
+        "젠슨 황 엔비디아 CEO가 내년 3월 말 전에 사임할 확률은 일주일 전 32%에서 14%로 뚝 떨어졌어요. 반대로 연준이 내년 1월 금리를 0.25%포인트 올릴 확률은 87.5%까지 올라와 있더라고요.",
+        "2. 영화관 소식에도 돈이 몰려요",
+        "가볍게 볼 만한 마켓도 재미있어요. 영화 '어벤져스: 둠스데이'가 2026년 최고 오프닝 주간 기록을 세울 확률이 무려 98%를 찍었거든요.",
+        "그래서 결론은요?",
+        "베팅 확률은 정답이 아니라 '지금 시장 돈이 어디로 쏠렸나'를 보여 주는 온도계예요. AI 왕좌 경쟁도, 금리 인상 우려도 연말 분위기가 꽤 한쪽으로 기울었다는 점만 가볍게 챙겨 두세요."
+      ],
+      "asOf": "2026-12-25 06:50 KST 기준",
+      "sourceLabel": "DeFi Rate · MarketIntelLabs · Probable Times",
+      "sourceUrl": "https://defirate.com/odds/best-ai-model-2026/",
+      "sourceLinks": [
+        {
+          "label": "DeFi Rate · 2026년 최고 AI 모델 예측 확률",
+          "url": "https://defirate.com/odds/best-ai-model-2026/"
+        },
+        {
+          "label": "MarketIntelLabs · 1월 연준 금리 인상 87.5% 및 주요 변동",
+          "url": "https://marketintellabs.com/research/polymarket-recent-markets-december-2026-whats-trading-now"
+        },
+        {
+          "label": "The Probable Times · 젠슨 황 사임·어벤져스 마켓 요약",
+          "url": "https://probabletimes.com/"
+        }
+      ]
+    }
+  ],
+  "vocab": {
+    "kicker": "Daily Vocab",
+    "title": "오늘의 영단어 · 어원 확장 — 기사 연계 2 + 슬랭 1",
+    "note": "오늘 기사에서 뽑은 단어 둘과 친구끼리 쓰는 슬랭 하나. 어원과 확장 단어로 묶어 익혀요.",
+    "words": [
+      {
+        "en": "Countermeasure",
+        "enPron": "/ˈkaʊn.tərˌmeʒ.ər/",
+        "ko": "대응 조치, 보복 카드",
+        "tip": "1면 중국 외교부 성명에 나온 단어예요. counter(맞서는·반대) + measure(조치·대책)를 그대로 붙였어요. 상대가 먼저 친 수에 맞받아치는 조치를 말해요.",
+        "family": [
+          {
+            "word": "counterattack",
+            "ko": "반격하다"
+          },
+          {
+            "word": "counterweight",
+            "ko": "균형추"
+          },
+          {
+            "word": "measure",
+            "ko": "조치, 측정하다"
+          }
+        ]
+      },
+      {
+        "en": "Utilization",
+        "enPron": "/ˌjuː.t̬əl.əˈzeɪ.ʃən/",
+        "ko": "가동률, 활용도",
+        "tip": "3면 TSMC 기사의 핵심 숫자예요. utilize(실제로 활용하다)의 명사형으로, 공장이나 기계가 전체 능력 중 몇 %를 돌려 쓰는지 보여 줘요.",
+        "family": [
+          {
+            "word": "utility",
+            "ko": "실용성, 공공요금(전력·가스)"
+          },
+          {
+            "word": "underutilized",
+            "ko": "덜 활용되는, 놀고 있는"
+          },
+          {
+            "word": "usable",
+            "ko": "쓸 수 있는"
+          }
+        ]
+      },
+      {
+        "en": "Bagholder",
+        "enPron": "/ˈbæɡˌhoʊl.dər/",
+        "ko": "고점에 물려 못 파는 사람",
+        "tip": "미국 주식·코인 게시판 단골 슬랭! 남들은 다 팔고 떠났는데 빈 자루(bag)만 혼자 들고 서 있는(hold) 모습에서 왔어요. 'I became a bagholder(나 고점에 물렸어)'처럼 써요.",
+        "family": [
+          {
+            "word": "diamond hands",
+            "ko": "끝까지 버티는 강심장"
+          },
+          {
+            "word": "paper hands",
+            "ko": "조금만 흔들려도 파는 유리멘탈"
+          },
+          {
+            "word": "hodl",
+            "ko": "존버하다(hold 오타 유래)"
+          }
+        ]
+      }
+    ],
+    "foot": "성탄절 아침도 가볍게 세 개. 월요일 아침에 다시 찾아올게요."
+  }
+}

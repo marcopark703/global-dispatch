@@ -1,6 +1,21 @@
 {
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "issues": [
+    {
+      "id": "2026-12-25",
+      "issueNo": 8,
+      "type": "dispatch",
+      "date": "2026-12-25",
+      "dateKo": "2026년 12월 25일 금요일",
+      "dateEn": "DEC 25, 2026",
+      "label": "2026.12.25 (금)",
+      "lead": "\"문제 많겠지만 서명할게요\"… 트럼프, AI 칩 규제법 거부권 포기",
+      "vocab": [
+        "Countermeasure",
+        "Utilization",
+        "Bagholder"
+      ]
+    },
     {
       "id": "2026-12-24",
       "issueNo": 7,
